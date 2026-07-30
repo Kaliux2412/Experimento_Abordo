@@ -77,7 +77,7 @@ estima; con las dos mediciones se mide.
 | PCB placa A (poder + cerebro) | 🔴 Colocada, **SIN RUTEAR** | ⚠️ **Las 421 pistas que tenía se destruyeron en el commit `456c74d`.** Ver §7.0. Además la validación de alturas era contra un perfil equivocado, §7.1 |
 | PCB placa B (sensores) | 🔴 **Sin colocar y sin rutear** | 18 footprints (F8 corrido 2026-07-30), aún fuera del contorno. Sus 30 pistas también se perdieron en `456c74d` |
 | Cumplimiento LASC | 🟡 8 incumplimientos | 1 corregido, 7 abiertos. Ver §5 |
-| Compra de radios | ⛔ **BLOQUEADA** | Frecuencia sin coordinar con LASC. Ver §5 |
+| Compra de radios | ⛔ **BLOQUEADA** | ✅ Banda resuelta: **RFM95W 915 MHz**, montaje directo. ⛔ Falta el **canal**: pedir su frecuencia al equipo del cohete y la asignación a LASC. Ver §5 y `BOM_Sin_Piezo.md` §1 |
 | Rama git | — | `cumplimiento-lasc-y-tht`, 6 commits sobre `main`, **sin mergear** |
 
 ---
@@ -480,6 +480,16 @@ duplicar un **entregable** es lo que mata una propuesta. Dos argumentos concreto
   tab**.
 - **Verificar SIEMPRE con diff de netlist antes/después**, no solo con ERC. Ese diff es lo único que
   detectó el bug anterior.
+- **⚠️ Un footprint de la librería estándar puede numerar distinto que el símbolo del proyecto.**
+  KiCad trae `RF_Module:HOPERF_RFM9XW_SMD` para el RFM95W, con la geometría correcta, pero **numera
+  según el datasheet**: la columna derecha va 16 arriba → 9 abajo. El símbolo `IGNIS1:LoRa_RFM65W`
+  usa una convención **posicional**: 9 arriba → 16 abajo. Asignarlo tal cual pondría **+3V3 en el pad
+  DIO4**, **GND en el pad DIO1** y la antena en DIO2, dejando el módulo sin alimentación: **lo
+  destruye**. Por eso existe `IGNIS1:RFM95W_SMD_IGNIS1`, misma geometría con la columna derecha
+  renumerada.
+  **Regla general: al reasignar un footprint, verificar el mapeo pin a pin contra el pinout físico,
+  no solo que el netlist no cambie.** El netlist queda idéntico porque compara números de pin, no
+  funciones — no detecta este error en absoluto.
 - **⚠️ Al copiar un proyecto para crear otro, regenerar el UUID de la hoja raíz.** El `.kicad_pro`
   guarda el UUID de la raíz en **dos** lugares (`schematic.top_level_sheets[0].uuid` y `sheets[0][0]`),
   y tiene que coincidir con el `(uuid ...)` del `.kicad_sch` raíz **y** con el primer elemento de

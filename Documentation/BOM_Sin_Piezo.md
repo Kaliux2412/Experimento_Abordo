@@ -10,6 +10,17 @@ date: "30 de julio de 2026"
 > grupo.** Los piezos entraron a petición del grupo, así que la decisión final es de equipo. El
 > cambio se hizo sobre la rama `cumplimiento-lasc-y-tht` y **se revierte con un solo comando**
 > (§8), por lo que aplicarlo no cierra la puerta.
+>
+> **Revisado y actualizado el 2026-07-30 por la tarde.** Cambió respecto a la primera versión:
+>
+> - **§1 — `U30` pasa a RFM95W de 915 MHz con montaje directo, sin adaptador.** Se creó el footprint
+>   `IGNIS1:RFM95W_SMD_IGNIS1`. La banda deja de ser la incógnita; lo bloqueado ahora es el canal.
+> - **§2 — las instrucciones de R20/R21 estaban equivocadas** y llevaban a la decisión contraria.
+>   Medido: 2.2 kΩ al riel interno, no 4.7 kΩ a VCC.
+> - **§2 — BME280 verificado genuino** (chip ID `0x60`) y **GPS verificado con fix 3D a 3.3 V**.
+> - **§3 — la placa A NO está ruteada**: sus 421 pistas se perdieron en `456c74d`.
+> - **§6.1 — la placa B tiene 18 footprints**, no 16. **§7 — el F8 ya se corrió** en ambos PCB.
+> - **§8 — el aviso de git ya no aplica**: el árbol está limpio.
 
 Referencias retiradas, verificadas contra `placa_sensores/sub_piezo.kicad_sch` — son **exactamente
 18** y todas viven en la placa B:
@@ -24,8 +35,8 @@ pertenece al bloque piezo pese a su numeración vecina.
 | Componentes que vuelan | 49 | **31** |
 | Placa A | 21 | 21 |
 | Placa B | 28 | **10** |
-| Compras pendientes | ~2 850 MXN | **~2 680 MXN** |
-| Presupuesto del proyecto | ~3 900 MXN (USD 205) | **~3 730 MXN (USD 196)** |
+| Compras pendientes | ~2 850 MXN | **~2 580 MXN** |
+| Presupuesto del proyecto | ~3 900 MXN (USD 205) | **~3 630 MXN (USD 191)** |
 
 El límite de GEN 4.1.1 es USD 1 000, así que el ahorro no es el punto — **el punto es el
 calendario**, no el dinero.
@@ -36,7 +47,7 @@ calendario**, no el dinero.
 |---|---|---|---|---|
 | U10 | ESP32-WROOM-32E DevKit 40p (USB-C) | 1 | módulo, zócalo torneado | Sí |
 | U2 | TPS63020 buck-boost 3.3 V | 1 | módulo | Sí |
-| U30 | LoRa RFM95W SX1276 | 1 | módulo + adaptador | **No** |
+| U30 | LoRa RFM95W SX1276 **915 MHz** | 1 | **módulo pelón, montaje directo** | **No** |
 | U31 | Lector microSD SPI + tarjeta | 1 | módulo | **No** |
 | J30 | Conector SMA vertical | 1 | THT | **No** |
 | J50 | Campo de 12 barrenos del arnés | 1 | 2×06 P2.54 | Sí |
@@ -50,28 +61,111 @@ calendario**, no el dinero.
 | R11 | 330 Ω | 1 | axial 1/4 W | Sí |
 | R30 | 100 kΩ — pull-up de EN, lógica del RBF | 1 | axial 1/4 W | **No** |
 
+> ### U30 — banda 915 MHz y montaje directo, sin adaptador (2026-07-30)
+>
+> **Banda.** El módulo a comprar es el **RFM95W de 915 MHz** (SX1276 en 902–928 MHz, la ISM de
+> Región 2). Es la banda correcta para América y coincide con la que usa la computadora de vuelo del
+> cohete. Para el firmware es **una línea**: `LORA_FREQ` es un `#define`. ~$200 MXN c/u, hacen falta
+> **2** (vuelo + tierra) = $400, dentro de los 500 presupuestados.
+>
+> ⚠️ **Que la banda sea correcta NO resuelve la colisión con el cohete.** Su computadora de vuelo
+> ocupa el **89 % de su canal** (98 bytes cada 600 ms a SF9/BW125). Hay que pedirle al equipo del
+> cohete su **frecuencia central exacta** y separarse al menos **2 MHz**. Además, en Brasil ANATEL
+> **no libera toda la banda**: el tramo **907.5–915 MHz está asignado a servicios móviles**; lo libre
+> es **902–907.5** y **915–928 MHz**. Conviene elegir en **918–925 MHz** y dejar los 915 exactos como
+> margen. Sigue haciendo falta la coordinación de ECS 9.2.4/9.2.5, pero ahora la petición a LASC es
+> concreta.
+>
+> **Montaje directo, se elimina el adaptador.** El módulo pelón trae 16 contactos castellados a
+> **paso de 2.0 mm**; las tiras de pines y los barrenos del PCB son de **2.54 mm**, así que *no* se
+> le pueden poner pines: al octavo hay 4.3 mm de desfase. La solución previa era una tarjeta
+> adaptadora que traduce el paso. Se cambió a **montaje directo sobre la placa A** porque:
+>
+> 1. **Las medidas dejan de ser una suposición.** El footprint del adaptador llevaba escrito
+>    `ROW SPACING + PIN ORDER NOMINAL VERIFICAR` — la tarjeta verde es genérica y no publica
+>    dimensiones. El módulo pelón sí tiene datasheet.
+> 2. **Es un experimento de vibración.** Se elimina una junta soldada y ~10 mm de altura; el módulo
+>    queda pegado al PCB, más rígido y con menos masa en voladizo.
+> 3. Una pieza menos que comprar y esperar.
+>
+> Costo: hay que **soldar contactos castellados** —medios barrenos en el canto, de lo más fácil
+> dentro del SMD— y con eso el proyecto **deja de ser 100 % THT**. Aun así conviene comprar **un
+> adaptador de respaldo**: permite montar el módulo en protoboard para probar el enlace antes de
+> tener las placas.
+>
+> #### ⚠️ Footprint: no usar el de KiCad tal cual
+>
+> KiCad trae `RF_Module:HOPERF_RFM9XW_SMD`, con la geometría correcta, **pero numera según el
+> datasheet** (columna derecha 16 arriba → 9 abajo). El símbolo del proyecto `IGNIS1:LoRa_RFM65W`
+> usa una convención **posicional** (9 arriba → 16 abajo). Asignar el de KiCad directamente pondría
+> **+3V3 en el pad DIO4**, **GND en el pad DIO1**, la antena en DIO2 y dejaría el módulo **sin
+> alimentación**: lo destruiría.
+>
+> Por eso se creó **`IGNIS1:RFM95W_SMD_IGNIS1`** — misma geometría del datasheet (paso 2.0 mm, filas
+> a 15.06 mm), con la columna derecha renumerada a la convención del proyecto. Verificado pin a pin
+> contra el pinout físico: **los 16 coinciden**. El netlist no cambió salvo el nombre del footprint,
+> y el ERC quedó igual (0 errores, 49 warnings).
+>
+> **El símbolo y el footprint del adaptador siempre fueron consistentes entre sí**, así que el diseño
+> anterior no estaba mal; simplemente no seguía la numeración del datasheet. `LoRa_RFM95_adapter` se
+> conserva por si se vuelve al adaptador.
+
 ## 2. Placa B — Instrumentos (10 componentes)
 
 | Ref | Componente | Cant | Encapsulado | ¿Se tiene? |
 |---|---|---|---|---|
 | U21, U25 | MPU6050 GY-521 (0x68 y 0x69) | 2 | módulo | 1 de 2 |
-| U20 | BME280 (presión, temperatura, humedad) | 1 | módulo | Sí |
-| U24 | GPS NEO-6M GY-GPS6MV2 + antena | 1 | módulo | Sí |
+| U20 | BME280 (presión, temperatura, humedad) | 1 | módulo | Sí, **verificado genuino** |
+| U24 | GPS NEO-6M GY-GPS6MV2 + antena | 1 | módulo | Sí, **verificado a 3.3 V** |
 | U40 | TP4056 HW-373 (cargador LiPo 1S) | 1 | módulo | Sí |
 | SW1 | Interruptor deslizable SS12D00 (kill switch) | 1 | THT | Sí |
 | J1 | Conector JST-PH 2.0 mm (batería) | 1 | THT | Sí |
 | J2 | Header 1×02 (pin RBF) | 1 | THT | Sí |
 | J50 | Campo de 12 barrenos del arnés | 1 | 2×06 P2.54 | Sí |
 | C41 | 100 µF / 16 V electrolítico (bulk junto al arnés) | 1 | radial D6.3 | **No** |
-| ~~R20, R21~~ | Pull-ups I²C 4.7 kΩ — **DNP** | 0 | axial, sin poblar | — |
+| ~~R20, R21~~ | Pull-ups I²C — **DNP, confirmado por medición** | 0 | axial, sin poblar | — |
 
-> **R20 y R21 siguen sin poblar**, con sus barrenos puestos. Es independiente del piezo: los módulos
-> GY-521 traen sus propios pull-ups de 4.7 kΩ. **Comprobación de 10 segundos antes de fabricar:**
-> medir con el multímetro entre SDA y VCC del módulo. Si es ~4.7 kΩ, quedan DNP; si sale abierto,
-> se pueblan.
+> ### R20 y R21 se quedan sin poblar — medido el 2026-07-30, ya no es suposición
+>
+> ⚠️ **Corrección.** Una versión previa de este documento decía que los GY-521 traen 4.7 kΩ y mandaba
+> comprobarlo midiendo **SDA→VCC**, poblando las resistencias si salía abierto. **Las tres cosas
+> estaban mal y esa instrucción llevaba a la decisión contraria.**
+>
+> | Medición (módulo suelto, **sin alimentar**) | Valor |
+> |---|---|
+> | GY-521 SDA → VCC | **~2 MΩ, "abierto"** ← el falso negativo |
+> | **GY-521 SDA → SCL** | **4.5 kΩ** → **2.2 kΩ** por línea |
+> | **BME280 SDA → SCL** | **19.6 kΩ** → **10 kΩ** por línea |
+>
+> Los pull-ups del GY-521 **van al riel interno de 3.3 V**, después del regulador del módulo, y el
+> LDO bloquea hacia atrás: por eso desde VCC se ven como circuito abierto. **La medición válida es
+> `SDA → SCL`**, que recorre los dos pull-ups en serie —se divide entre 2— y funciona sin importar a
+> qué riel vayan.
+>
+> **Balance del bus:** `2.2k || 2.2k || 9.8k = 989 Ω` → **3.34 mA** de sumidero (límite I²C 3 mA, un
+> 11 % encima) y **168 ns** de subida (límite 300 ns). Aceptable: los 3 mA son la condición bajo la
+> cual se garantiza `V_OL ≤ 0.4 V`, y a 3.34 mA el MPU6050 baja la línea a ~0.1 V reales contra un
+> umbral de entrada de 0.99 V — casi 10× de margen.
+>
+> **Poblar R20/R21 dejaría el bus en ~700 Ω y 4.7 mA, eso sí fuera de especificación.** Los barrenos
+> se quedan como salida de emergencia. Detalle completo en `Rediseno_v2_Dinamica.md` §3.3.
 
 De los 9 componentes poblados de la placa B, **7 son módulos** y solo 3 son THT sueltos. La placa
 queda con muy poco que colocar.
+
+> ### Dos módulos verificados sobre hardware el 2026-07-30
+>
+> **U20 es un BME280 genuino, no un BMP280.** El módulo comprado es el de 4 pines con serigrafía
+> `BME/BMP280` y `GY-BMEP` —la misma placa para las dos variantes, así que la etiqueta no
+> distingue—, y ese formato es el que más se vende mal identificado. Leído el registro `0xD0`:
+> **`0x60` en la dirección `0x76`** (`0x58` habría sido BMP280). Importaba porque el BMP280 no mide
+> humedad, obligatoria por **SAT 1.1.2**, y porque `Adafruit_BME280::begin()` valida el ID y habría
+> tumbado también presión, temperatura y el altímetro. Sketch: `Firmware/Test_BME280/`.
+>
+> **U24 adquiere y mantiene fix 3D alimentado a 3.3 V.** Era la duda abierta desde que se eliminó el
+> MT3608 y desapareció el riel de +5 V. Medido con antena de parche al cielo: **4–5 satélites usados
+> de 14 vistos, SNR 49 dB-Hz, HDOP 5.0, posición válida 190 s sin cortes, 1 error de checksum en
+> 83 498 caracteres.** **El riel de +5 V no hace falta.** Sketch: `Firmware/Test_GPS/`.
 
 ## 3. Mecánica y armado
 
@@ -109,8 +203,19 @@ Al retirar el bloque, esos dos nets **sobreviven como líneas de un solo nodo** 
 | 6 | +3V3 | | 12 | GPS_RX |
 
 **Consecuencia importante: la placa A no requiere ningún cambio.** Su cableado de `GPIO35`/`GPIO36`
-a `J50` se queda tal cual. Eso importa porque la placa A ya está **colocada y ruteada**, y tocar su
-netlist obligaría a repetir ese trabajo.
+a `J50` se queda tal cual, y con él la colocación y el pinout del conector.
+
+> ⚠️ **Corrección 2026-07-30.** Aquí se afirmaba que la placa A ya estaba *"colocada y ruteada"*.
+> **No lo está.** Contando `(segment` en el historial de git aparece que las **dos** placas
+> estuvieron ruteadas y dejaron de estarlo: `d6cb49a` tenía **421 pistas en la placa A y 30 en la
+> B**, y `456c74d` —la conversión a THT, que regeneró los `.kicad_pcb` por script— las dejó en
+> **0 y 0**, además de llevarse 5 footprints de la placa B. La pérdida quedó disfrazada de trabajo
+> pendiente porque ese commit lista "planos de tierra y ruteo" entre lo por hacer.
+>
+> El argumento de no tocar la placa A **sigue siendo válido**, solo que por su colocación y su
+> pinout, no por un ruteo que hoy no existe. El cobre es recuperable de `d6cb49a` como referencia,
+> pero no revertible tal cual: desde entonces los footprints pasaron de SMD a THT, se borraron C1 y
+> C10 y se agregaron R30, C41 y U25. Ver `HANDOFF.md` §7.0.
 
 ## 4. Estación terrena (no vuela, no cuenta para el presupuesto de LASC)
 
@@ -131,27 +236,42 @@ Sin cambios.
 | ALTA | Módulo microSD + tarjeta clase 10 | 150 |
 | ALTA | Fabricación de los 2 PCB | 600 |
 | ALTA | Lámina rígida 1 mm + soldadura sin plomo | 330 |
-| **BLOQUEADA** | **LoRa RFM95W ×2 (vuelo + tierra) — ver aviso** | 500 |
+| **BLOQUEADA** | **LoRa RFM95W 915 MHz ×2 (vuelo + tierra) — falta el canal, ver aviso** | 400 |
 | **BLOQUEADA** | **Conector SMA + antena — ver aviso** | 150 |
 | MEDIA | MPU6050 GY-521 (segunda unidad) | 70 |
 | MEDIA | Separadores metálicos M2.5 ×6 + tornillería | 150 |
 | MEDIA | Tira hembra torneada ×2 | 120 |
 | BAJA | R30 100 kΩ y pasivos sueltos | 30 |
 | — | Estación terrena | 580 |
-| | **Total pendiente** | **~2 680** |
+| | **Total pendiente** | **~2 580** |
 
 **Retirado:** *Bloque piezo completo — 2 discos, 8× 1N5819, 2× 220 µF, 4× 1 MΩ, 2× 100 nF,
 2 headers, escuadras y topes* — **170 MXN**.
 
 > ## ANTES DE COMPRAR LOS RADIOS
 > **ECS 9.2.4 y 9.2.5** exigen que la frecuencia sea legal en Estados Unidos o Brasil y que **la
-> asignación se coordine con los organizadores de LASC**. El diseño asume 433 MHz, que es la banda
-> ISM de la Región 1 (Europa); en América la banda estándar es 902–928 MHz. Hay que pedir **dos
-> asignaciones**, no una: la computadora de vuelo del cohete ocupa el 89 % de su canal. Los módulos
-> de 433 y 915 MHz no se hablan y hacen falta cuatro en total.
+> asignación se coordine con los organizadores de LASC**.
 >
-> **Esto no lo desbloquea el retiro del piezo.** Sigue siendo la compra bloqueada más cara y lo
-> primero que conviene gestionar.
+> ✅ **La banda ya no es la incógnita (2026-07-30).** El diseño asumía 433 MHz —ISM de Región 1,
+> Europa— y eso era el error. La banda correcta para América es **902–928 MHz**, y se confirmó que la
+> computadora de vuelo del cohete opera ahí. Se compra el **RFM95W de 915 MHz**; para el firmware es
+> una línea (`LORA_FREQ`).
+>
+> ⛔ **Lo que sigue bloqueado es el canal, no la banda.** Falta:
+> 1. **Preguntar al equipo del cohete su frecuencia central exacta** — "900 y algo" no basta. Ocupan
+>    el **89 % de su canal**, así que caer encima garantiza colisiones y perder la misión secundaria
+>    obligatoria.
+> 2. **Pedir la asignación a LASC**, ya con una petición concreta: *"el cohete de la misión ID 22
+>    opera en [X] MHz; solicitamos para IGNIS-1 una frecuencia en 915–928 MHz separada al menos
+>    2 MHz"*. Con 26 MHz de banda sobra espacio.
+> 3. Considerar que en Brasil **ANATEL no libera 907.5–915 MHz** (servicios móviles). Lo libre es
+>    **902–907.5** y **915–928**; conviene elegir en **918–925 MHz**.
+>
+> Se necesitan **2 módulos** (vuelo + tierra), no cuatro: eso último aplicaba solo mientras se dudaba
+> entre 433 y 915.
+>
+> **Sigue siendo lo primero que conviene gestionar**, porque depende de terceros y tiene días de
+> espera.
 
 ## 6. Lo que cambia fuera del BOM
 
@@ -159,8 +279,9 @@ Sin cambios.
 
 Desaparecen **las dos zonas libres de 20 × 20 mm en planta × 22 mm de alto**, centradas a ±9.9 mm
 de la línea central y obligadas a caer **fuera de las bandas Y = 33 y Y = 67** de `U21`/`U25`. Esa
-era la restricción dominante de la colocación de la placa B, que hoy está 🔴 sin colocar con los
-16 footprints estacionados fuera del contorno.
+era la restricción dominante de la colocación de la placa B, que hoy sigue 🔴 **sin colocar**: sus
+**18 footprints** están estacionados fuera del contorno. (Eran 16 hasta que el F8 del 2026-07-30
+metió `C41` y `U25`, que faltaban en el PCB.)
 
 Sin piezo, la placa B pasa a ser una colocación ordinaria de 7 módulos y 3 componentes THT.
 
@@ -260,9 +381,10 @@ reserva de un solo nodo. Son esperados y benignos.
 > hoja. Si el grupo confirma el retiro, conviene borrarlo para no sumar otro archivo muerto a los
 > que el HANDOFF §6 ya advierte.
 
-**Falta correr F8 en la GUI** para bajar el cambio al `.kicad_pcb`, con *"Replace footprints with
-those specified in the schematic"* **ENCENDIDO** y *"delete footprints with no symbol"* **APAGADO**.
-No hay CLI de esquemático → PCB.
+✅ **F8 corrido en los dos PCB el 2026-07-30**, con *"Replace footprints with those specified in the
+schematic"* **ENCENDIDO** y *"delete footprints with no symbol"* **APAGADO**. Entraron los footprints
+que faltaban: **`R30`** en la placa A y **`C41`** y **`U25`** en la placa B. No hay CLI de
+esquemático → PCB, por eso era un paso manual.
 
 ## 8. Cómo revertir
 
@@ -290,6 +412,9 @@ rm Documentation/Experimento_v3_Dinamica.md Documentation/BOM_Sin_Piezo.md
 
 `sub_piezo.kicad_sch` no se tocó, así que no hace falta restaurarlo: sigue en disco, íntegro.
 
-> ⚠️ **No usar `git checkout .` ni `git restore .`**: el árbol de trabajo tiene **112 eliminaciones
-> pendientes** de los directorios muertos (`Altium/`, `KiCad/IGNIS-1/boards/`,
-> `KiCad/IGNIS-1/placa_unificada/`) que un revert amplio resucitaría.
+> ⚠️ **Usar rutas explícitas, nunca `git checkout .` ni `git restore .`.** Aunque hoy el árbol está
+> limpio —el aviso previo sobre 112 eliminaciones pendientes ya no aplica—, el repo **sigue
+> versionando 75 archivos de directorios muertos** (`Altium/`, `KiCad/IGNIS-1/boards/`,
+> `KiCad/IGNIS-1/placa_unificada/`). Un revert amplio en un momento en que haya cambios sin
+> commitear los mezclaría con lo vivo. Ver el mapa de qué está vivo y qué está muerto en
+> `HANDOFF.md` §6.

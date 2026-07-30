@@ -3288,7 +3288,7 @@
 				)
 			)
 		)
-		(property "Footprint" "IGNIS1:LoRa_RFM95_adapter"
+		(property "Footprint" "IGNIS1:RFM95W_SMD_IGNIS1"
 			(at 83.82 144.78 0)
 			(hide yes)
 			(show_name no)

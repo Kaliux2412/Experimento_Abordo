@@ -90,10 +90,10 @@
 	(footprint "IGNIS1:BME280_module"
 		(layer "F.Cu")
 		(uuid "07b86fe8-95c4-424d-a9e0-915484b94e4d")
-		(at 175 92)
+		(at 115.19 77.92 90)
 		(descr "BME280 breakout 13.6x10.4mm - 4 THT pins 1-row P2.54 on left (VCC/GND/SCL/SDA top->bottom), 1x 3mm mounting hole top-right. Module mounts face-up, pins down (mezzanine). Top view 1:1, no mirror. I2C 3.3V.")
 		(property "Reference" "U20"
-			(at 0 -6.2 0)
+			(at 0 -6.2 90)
 			(layer "F.SilkS")
 			(uuid "8b0a6a2f-d822-4e83-8e93-0ef5337c5995")
 			(effects
@@ -104,7 +104,7 @@
 			)
 		)
 		(property "Value" "BME280"
-			(at 0 6.2 0)
+			(at 0 6.2 90)
 			(layer "F.Fab")
 			(uuid "e044933e-8095-496f-af8b-bbe8217aecf4")
 			(effects
@@ -115,7 +115,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "44d3fd5e-00ba-4050-8bbd-3c8ebcbbe3d7")
@@ -126,7 +126,7 @@
 			)
 		)
 		(property "Description" "BME280 breakout (T/H/P) 4-pin header VIN/GND/SCL/SDA, I2C 3.3V"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1860cfa6-2f2b-45cf-9826-414154ab6f26")
@@ -170,7 +170,7 @@
 			(uuid "04c7ffd0-79c6-4a98-b7a8-1ebe7a213c12")
 		)
 		(fp_text user "VCC"
-			(at -2.8 -3.81 0)
+			(at -2.8 -3.81 90)
 			(layer "F.SilkS")
 			(uuid "03966008-3d0d-43df-970f-21382414a26c")
 			(effects
@@ -182,7 +182,7 @@
 			)
 		)
 		(fp_text user "GND"
-			(at -2.8 -1.27 0)
+			(at -2.8 -1.27 90)
 			(layer "F.SilkS")
 			(uuid "08aa5b58-d735-4e46-911e-223db9a4135e")
 			(effects
@@ -194,7 +194,7 @@
 			)
 		)
 		(fp_text user "SCL"
-			(at -2.8 1.27 0)
+			(at -2.8 1.27 90)
 			(layer "F.SilkS")
 			(uuid "f6a36da6-036b-4ccd-809d-c098063b352f")
 			(effects
@@ -206,7 +206,7 @@
 			)
 		)
 		(fp_text user "SDA"
-			(at -2.8 3.81 0)
+			(at -2.8 3.81 90)
 			(layer "F.SilkS")
 			(uuid "8260391c-a114-497e-a22b-f591eb0e9ade")
 			(effects
@@ -218,14 +218,14 @@
 			)
 		)
 		(pad "" np_thru_hole circle
-			(at 4 -2.2)
+			(at 4 -2.2 90)
 			(size 3 3)
 			(drill 3)
 			(layers "*.Cu" "*.Mask")
 			(uuid "db2d5368-02a4-440d-9d1e-2a066f1ac166")
 		)
 		(pad "1" thru_hole rect
-			(at -5.08 -3.81)
+			(at -5.08 -3.81 90)
 			(size 1.8 1.8)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -236,7 +236,7 @@
 			(uuid "9d2f4393-503b-4a56-a2c3-479093347471")
 		)
 		(pad "2" thru_hole circle
-			(at -5.08 -1.27)
+			(at -5.08 -1.27 90)
 			(size 1.8 1.8)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -247,7 +247,7 @@
 			(uuid "4f9d2b6a-1751-46cf-96ae-745103cc27d2")
 		)
 		(pad "3" thru_hole circle
-			(at -5.08 1.27)
+			(at -5.08 1.27 90)
 			(size 1.8 1.8)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -258,7 +258,7 @@
 			(uuid "3695be23-34ef-4c8a-b600-358cd0c2fb4b")
 		)
 		(pad "4" thru_hole circle
-			(at -5.08 3.81)
+			(at -5.08 3.81 90)
 			(size 1.8 1.8)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -273,7 +273,7 @@
 	(footprint "IGNIS1:MPU6050_module"
 		(layer "F.Cu")
 		(uuid "1ba52da8-28eb-4e71-b76d-ebe36d9a1d46")
-		(at 210 92)
+		(at 149.5 129.5)
 		(descr "MPU6050 GY-521 module 15x20mm - 8 THT pins 1-row P2.54 on left, 2x M3 mounting holes right. Module mounts face-up, pins down (mezzanine). Top view 1:1, no mirror. Pad1=VCC top ... Pad8=INT bottom.")
 		(property "Reference" "U21"
 			(at 0 -11 0)
@@ -555,7 +555,7 @@
 	(footprint "IGNIS1:MPU6050_module"
 		(layer "F.Cu")
 		(uuid "49e6716e-e159-4a19-bff4-f6ba34adef41")
-		(at 75.775 71.275)
+		(at 130 68)
 		(descr "MPU6050 GY-521 module 15x20mm - 8 THT pins 1-row P2.54 on left, 2x M3 mounting holes right. Module mounts face-up, pins down (mezzanine). Top view 1:1, no mirror. Pad1=VCC top ... Pad8=INT bottom.")
 		(property "Reference" "U25"
 			(at 0 -11 0)
