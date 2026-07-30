@@ -95,8 +95,10 @@ Idéntica en cerebro/sensores/rf para que el stack apile alineado:
 | Componente | Footprint | Estado |
 |---|---|---|
 | Pasivos R/LED/D/Q | SMD (0805, SOT-23, SOD-123) | ✅ |
-| Caps 100nF / 22µF | C_0805 | ✅ |
-| **Caps bulk 100µF/220µF** | **C_1210 (MLCC SMD)** | ✅ (2026-06-23: THT→SMD; MLCC cerámico, evita tantalio cerca de LiPo; considerar DC-bias derating) |
+| Caps 100nF (C11/C30/C31) | **disco cerámico THT P5.08** | ✅ (2026-07-29: SMD→THT) |
+| ~~Cap 22µF (C1)~~ | **ELIMINADO** 2026-07-29 | bulk redundante con C5 en el mismo net |
+| **Caps bulk 100µF** (C2/C5/C32) | **electrolítico radial THT 16 V** | ✅ (2026-07-29: SMD→THT; C10 eliminado por redundante. Sin DC-bias derating: 100 µF son 100 µF) |
+| **Caps bulk 220µF** (C4/C40) | **CP_EIA-7343-31_Kemet-D — tantalio** | ✅ (⚠️ la intención del 2026-06-23 era evitar tantalio cerca del LiPo, pero **solo se aplicó a los 100 µF**; los 220 µF quedaron tantalio. El rediseño v2 dinámica los elimina) |
 | BME280, MQ-135 | PinHeader_1x04 | ✅ (⚠️ verificar silk) |
 | MPU6050 / microSD | PinHeader_1x08 / 1x06 | ✅ |
 | GPS NEO-6M | ZC323200:XCVR_ZC323200 (reuso) | ✅ |

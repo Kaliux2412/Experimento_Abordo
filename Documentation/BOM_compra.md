@@ -25,8 +25,15 @@ Para pruebas en protoboard + armado. Pasivos en **THT** (protoboard).
 > **U1 (protección 1S) eliminado del esquemático y PCB:** la celda LiPo 503450 ya trae circuito de protección (PCM: sobre/baja descarga, sobre-corriente, corto) bajo la cinta. No se compra módulo aparte. La protección de batería va **incluida en la celda**. (Recargar sigue requiriendo cargador 1S externo, ej. TP4056.)
 
 ## Pasivos THT (protoboard)
+
+> ⚠️ **Esta sección es solo para el armado en protoboard.** En la PCB **todos los pasivos son THT**
+> (2026-07-29: se revirtió el SMD del 2026-06-23 porque los SMD dejaron de conseguirse; ya no hay
+> ni un componente SMD en el diseño). BOM de fabricación vigente: `BOM_Experimento_Dinamica.md`.
+
 Resistencias 1/4W: 4.7k ×2, 10k ×1, 15k ×1, 1k ×2, 330Ω ×1  → kit surtido.
-Capacitores: 100nF cerámico ×4, 22µF elec ×1, 100µF elec ×3, 220µF elec ×1  → kit.
+Capacitores: 100nF cerámico ×4, 22µF cerámico ×1, 100µF cerámico ×3, 220µF tantalio ×1  → kit.
+(En protoboard un electrolítico de aluminio sirve igual para los bulk; en la PCB **no** — ahí son
+MLCC cerámicos, salvo C4/C40 que son tantalio EIA-7343.)
 Discretos: LED ×2 (verde/azul), 1N4148 ×1, 2N3904 NPN ×1, buzzer activo 3–5V ×1.
 
 ## Mecánica / conectores
