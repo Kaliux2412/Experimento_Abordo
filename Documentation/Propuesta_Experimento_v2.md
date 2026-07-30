@@ -1,29 +1,29 @@
 ---
 subtitle: "Propuesta para revisión de los asesores · Sustituye a Propuesta_Experimento_Dinamica.md"
 author: "Equipo IGNITIA · CanSat IGNIS-1 · Misión de cohete ID 22 · LASC 2026"
-date: "29 de julio de 2026"
+date: "30 de julio de 2026"
 ---
 
-# IGNIS-1 — El ambiente vibratorio del vuelo y su potencial para alimentar sensores
+# IGNIS-1 — El ambiente vibratorio del vuelo dentro de la carga útil
+
+> **Actualizado el 2026-07-30: se retiró el bloque de cosecha piezoeléctrica.** La razón fue
+> calendario, no física — la mecánica del voladizo (armado, epóxica con 24 h de curado y sintonía
+> iterativa) no cabía antes del cierre del 11 de agosto, y bloqueaba la colocación de la segunda
+> placa. El experimento de dinámica, que fue la propuesta original, se sostiene solo. Detalle
+> técnico en `Experimento_v3_Dinamica.md`.
 
 ## 1. La pregunta
 
-Nuestro experimento responde dos preguntas encadenadas:
+**¿Qué ambiente mecánico experimenta realmente una carga útil dentro de un cohete?** Es decir:
+cuánta vibración le llega, en qué frecuencias, y qué golpes recibe en la eyección y en la apertura
+del paracaídas.
 
-1. **¿Qué ambiente mecánico experimenta realmente una carga útil dentro de un cohete?**
-   Es decir: cuánta vibración le llega, en qué frecuencias, y qué golpes recibe en la eyección y en
-   la apertura del paracaídas.
-2. **¿Esa vibración alcanza para alimentar un sensor autónomo?**
-   Es decir: si se pone un cosechador piezoeléctrico a bordo, ¿cuánta energía produce?
+Es una pregunta que hoy se responde con supuestos. Antes de poner cualquier sensor científico en un
+cohete hay que conocer el ambiente que lo va a sacudir, y ese ambiente **no es el del fuselaje**:
+es el que sobrevive al montaje de la carga útil. Medir esa diferencia es el aporte.
 
-La primera es el instrumento; la segunda es el resultado. **Y la clave de la propuesta es que son un
-solo experimento, no dos:** la vibración medida es la variable de entrada, la energía cosechada es
-la variable de salida, y entre las dos hay un modelo físico que se puede validar. Medimos el
-espectro, predecimos con el modelo cuánta energía debería producir el cosechador, medimos cuánta
-produjo de verdad, y comparamos.
-
-**Validar un modelo es un resultado positivo aunque el número salga pequeño.** Eso es lo que
-distingue este experimento de una recolección de datos a ver qué sale.
+**El instrumento son dos acelerómetros a 500 muestras por segundo**, montados sobre apoyos rígidos,
+que registran cuentas crudas sin procesar.
 
 ## 2. Por qué esta propuesta no puede fracasar como la anterior
 
@@ -31,7 +31,7 @@ El experimento previo —detectar condiciones de incendio con un sensor de gas M
 la razón fue física, no de implementación. Vale la pena ponerlo lado a lado, porque es el criterio
 con el que se debe juzgar cualquier propuesta nueva:
 
-| | MQ-135 (anterior) | Dinámica + piezo (propuesto) |
+| | MQ-135 (anterior) | Dinámica de vuelo (propuesto) |
 |---|---|---|
 | Acondicionamiento antes de medir | 24 a 48 horas | **ninguno** |
 | Tiempo de respuesta del sensor | 20 a 60 segundos | **microsegundos** |
@@ -40,14 +40,14 @@ con el que se debe juzgar cualquier propuesta nueva:
 | Duración del vuelo | ~3 minutos | ~3 minutos |
 
 El vuelo corto era el enemigo del experimento anterior. Aquí **el fenómeno rápido es justamente lo
-que se quiere capturar**: la medición es mecánica y eléctrica, y ambas responden en microsegundos.
+que se quiere capturar**: el acelerómetro responde en microsegundos y no necesita acondicionarse.
 
-Un detalle deliberado del diseño del cosechador: **se descartó usar el circuito integrado
-especializado** (LTC3588) porque necesita acumular carga hasta ~4 V antes de encender, y con
-corrientes de microamperes podía no encender nunca en un vuelo de 3 minutos. Habría sido el mismo
-modo de falla que el MQ-135 con otro disfraz. En su lugar se mide de forma pasiva: el piezo carga un
-capacitor conocido y se registra su voltaje. **Si hay energía se lee; si hay poca, también se lee.**
-No existe el escenario "no hubo dato".
+**No existe el escenario "no hubo dato".** Un acelerómetro entrega lectura desde el primer
+milisegundo en que se enciende, sin umbral que cruzar. Ese fue el criterio que gobernó también el
+retiro del bloque piezoeléctrico: se había descartado ya el circuito integrado especializado
+(LTC3588) porque necesita acumular carga hasta ~4 V antes de encender y podía no encender nunca en
+tres minutos —el modo de falla del MQ-135 con otro disfraz—, y finalmente se retiró el bloque
+entero porque su ruta de fabricación no cabía en el calendario.
 
 ## 3. Qué se entrega
 
@@ -58,33 +58,31 @@ No existe el escenario "no hubo dato".
 3. **Choque de eyección y de apertura del paracaídas**, en magnitud y duración.
 4. **Desempeño del paracaídas**: velocidad de caída, frecuencia de oscilación pendular y giro
    acumulado.
-5. **Energía vibratoria cosechada**, medida en dos frecuencias distintas para obtener su
-   distribución espectral, no solo el total.
-6. **Validación del modelo de cosecha**: energía predicha a partir del espectro medido contra
-   energía realmente medida.
-7. **Regla de diseño reutilizable**: cuántos centímetros cuadrados de piezoeléctrico, o cuántos
-   segundos de quemado, haría falta para alimentar un sensor de consumo dado.
-8. **Índice de calidad del enlace de radio** (potencia recibida y pérdida de paquetes contra
+5. **Transmisibilidad del montaje de la carga útil**: la razón entre lo que mide la computadora de
+   vuelo del cohete en el fuselaje y lo que medimos nosotros dentro. Es el entregable que hoy nadie
+   tiene y que le sirve directamente al equipo de cohete para diseñar sujeciones.
+6. **Temperatura, humedad y presión del aire** — el objetivo mínimo de misión que exige LASC.
+7. **Índice de calidad del enlace de radio** (potencia recibida y pérdida de paquetes contra
    altitud) — la misión secundaria que exige LASC, que se conserva sin cambios.
 
 ## 4. Lo que esperamos encontrar, dicho de antemano
 
-Publicamos la predicción **antes** del vuelo, porque un experimento que no arriesga un número no es
-un experimento:
+Un experimento que no arriesga nada antes de volar no es un experimento. Estas son las afirmaciones
+que se pueden **falsar** con los datos del vuelo:
 
-| Cantidad | Estimación previa |
+| Afirmación previa | Cómo se falsa |
 |---|---|
-| Energía cosechada en todo el vuelo | **~2 milijoules** |
-| Energía que cuesta transmitir un solo paquete de radio | **~40 milijoules** |
-| Veredicto esperado | **Falta un factor de 20** |
+| La energía de vibración del quemado vive **por encima de 50 Hz** | Si el espectro medido concentra su energía por debajo de 50 Hz, es falsa |
+| La computadora del cohete **no puede** ver esa banda a 100 muestras/s | Comparar su espectro con el nuestro en el mismo vuelo |
+| La transmisibilidad del montaje **no es 1** | Si la razón entre ambas mediciones da ~1 en toda la banda, el montaje no atenúa y la suposición del equipo era correcta |
+| El primer modo propio de nuestra placa está **por encima de 400 Hz** | Prueba de golpe en banco, **antes** de volar. Si sale más bajo, medimos el PCB en vez del cohete y hay que rediseñar el montaje |
 
-Es decir: **esperamos demostrar que la cosecha piezoeléctrica no es viable para una misión de tres
-minutos**, y entregar el número exacto que lo sustenta en lugar de la impresión general.
-
-Un resultado negativo cuantificado es un resultado. La estimación se apoya en un espectro de
-vibración **supuesto**, y medir ese espectro real es precisamente la mitad del experimento: si la
-vibración resulta mayor de lo previsto, la conclusión cambia y ese es el hallazgo. En cualquiera de
-los dos casos, el equipo termina con un dato que hoy nadie tiene.
+> **Nota honesta sobre lo que se perdió con el retiro del piezo.** La versión anterior de esta
+> propuesta publicaba una predicción numérica única y contundente (~2 mJ cosechados contra ~40 mJ
+> por paquete de radio). Esa era la afirmación más fuerte del documento y **ya no se puede
+> sostener**, porque el instrumento que la medía no vuela. Las cuatro afirmaciones de arriba son
+> falsables pero menos espectaculares. Es el costo real de la decisión y conviene decirlo antes de
+> que lo diga un juez.
 
 ## 5. Por qué no duplica la computadora de vuelo del cohete
 
@@ -126,16 +124,16 @@ reutilizable en vuelos posteriores.
 
 | Concepto | MXN |
 |---|---|
-| Bloque piezoeléctrico completo (2 canales) | ~150 |
-| Resto del proyecto (ya presupuestado) | ~3 580 |
+| Compras pendientes | ~2 680 |
+| Ya adquirido | ~1 050 |
 | **Total del proyecto** | **~3 730** |
 
-**Equivale a unos USD 195, contra el límite de USD 1 000 que fija el reglamento de LASC.** La
+**Equivale a unos USD 196, contra el límite de USD 1 000 que fija el reglamento de LASC.** La
 estación terrena no cuenta para ese límite.
 
-El bloque piezoeléctrico añade **$150 MXN y unos 4 cm² de placa**. Todos sus componentes se
-consiguen localmente y ninguno es de montaje superficial, que es justo el problema de suministro que
-tuvimos este mes.
+El retiro del bloque piezoeléctrico ahorra ~170 MXN, que es irrelevante frente al límite. **Lo que
+de verdad se ganó fue calendario**, no dinero. Ningún componente del diseño es de montaje
+superficial, que es justo el problema de suministro que tuvimos este mes.
 
 ## 7. Riesgos y cómo se atienden
 
@@ -144,8 +142,6 @@ tuvimos este mes.
 | El acelerómetro se satura en el choque de eyección | Se reporta el porcentaje de muestras saturadas y se acota el pico por integración. Si se consigue a tiempo un sensor de alto rango, se añade sin modificar el diseño |
 | Falla el acelerómetro y se pierde la misión | Se instalan **dos**, en direcciones distintas del mismo bus: cuestan poco y no requieren conexiones adicionales |
 | La placa vibra por sí misma y contamina la medición | Montaje rediseñado con seis apoyos en vez de cuatro, para subir su frecuencia propia por encima de la banda medida. Se verifica con una prueba de golpe **antes** de fabricar |
-| El elemento piezoeléctrico se rompe en la eyección | La cerámica es frágil: lleva **topes mecánicos** que limitan su recorrido a 1 mm. En operación normal se mueve 0.22 mm |
-| El cosechador no produce nada medible | Es un resultado válido y cuantificado, no una falla. Se reporta la cota superior de energía disponible |
 | Se corrompe la memoria en el aterrizaje | El registro se escribe en bloques identificados: si uno se daña, el resto del vuelo se recupera |
 | Falla la memoria en pleno vuelo | La radio transmite en paralelo los valores máximos, así que el dato más importante llega aunque no se grabe |
 
@@ -154,15 +150,17 @@ tuvimos este mes.
 | Componente | Estado |
 |---|---|
 | Diseño del experimento de dinámica | Cerrado y documentado |
-| Firmware de vuelo | Escrito, compilando, con diagnóstico integrado |
-| Análisis de datos | Escrito y validado con un vuelo simulado |
-| Esquemáticos de las placas | Verificados sin errores |
-| Colocación de la placa de aviónica | Terminada y validada geométricamente |
-| Bloque piezoeléctrico | Diseñado; falta integrarlo al esquemático |
-| Colocación de la segunda placa y trazado | Pendiente (trabajo de escritorio) |
-| Cumplimiento del reglamento LASC | Auditado contra las 96 cláusulas; ver documento aparte |
-| Compras | Pendientes; **una de ellas bloqueada**, ver abajo |
+| Firmware de vuelo | Escrito; **compilación pendiente de reverificar** tras el retiro del piezo |
+| Análisis de datos | **Incompleto**: el script no lee el archivo CSV, donde viven presión, humedad y GPS |
+| Esquemáticos de las placas | Verificados sin errores en ambas |
+| Colocación de la placa de aviónica | Hecha, pero **su validación geométrica se invalidó** al corregirse el perfil de alturas: el módulo ESP32 no cabe donde está y hay que moverlo ~2 mm |
+| Colocación de la segunda placa y trazado | Pendiente (trabajo de escritorio, ahora sin la restricción del piezo) |
+| Cumplimiento del reglamento LASC | Auditado contra las 96 cláusulas; **8 incumplimientos, 1 corregido** |
+| Compras | Pendientes; **dos de ellas bloqueadas**, ver abajo |
 | Pruebas de banco | Pendientes, todas realizables sin cohete |
+
+⚠️ **Restricción mecánica sin resolver:** el form factor permite **105 mm de altura** y las placas
+miden 100 mm, lo que deja 5 mm para tapas y estructura. Puede obligar a rediseñar las placas.
 
 El experimento **cumple el objetivo mínimo de misión** que fija el reglamento (temperatura, humedad
 y presión del aire, con el sensor BME280). El reglamento permite explícitamente que ese objetivo
@@ -188,8 +186,8 @@ agosto**, que es la fecha real de cierre del hardware, no la de la competencia.
 
 ## Documentos de referencia
 
-- `Experimento_Dinamica_Vuelo.md` — diseño técnico detallado y plan de pruebas
+- `Experimento_v3_Dinamica.md` — **documento maestro**: diseño técnico, materiales y plan de pruebas
+- `BOM_Sin_Piezo.md` — registro del retiro del piezo y su verificación
 - `Cumplimiento_LASC_SCSM.md` — auditoría de las 96 cláusulas del reglamento
-- `BOM_Experimento_Dinamica.md` — lista de materiales y presupuesto
 - `../KiCad/IGNIS-1/docs/Rediseno_v2_Dinamica.md` — diseño de las placas
 - `../Firmware/Vuelo_Dinamica/` — firmware de vuelo y análisis de datos

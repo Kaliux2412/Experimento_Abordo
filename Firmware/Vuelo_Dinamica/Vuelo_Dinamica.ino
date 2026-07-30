@@ -39,7 +39,6 @@
  *   LoRa CS/RST/DIO0 ..... 5 / 14 / 26
  *   microSD CS ........... 13
  *   MPU1_INT ............. 27          (solo diagnostico de salud)
- *   Piezo PZ1 / PZ2 ...... 35 / 36    (ADC1, cosecha de energia)
  *   Buzzer / LED ......... 25 / 4
  *   GPS  RX2/TX2 ......... 16 / 17    (NEO-6M 9600 baud)
  *
@@ -96,29 +95,10 @@
 #define LED 4
 #define GPS_RX 16
 #define GPS_TX 17
-// Cosecha piezoelectrica: dos canales con masas punta distintas (f0 ~80 y
-// ~200 Hz) para medir la distribucion espectral de la energia almacenada, no
-// solo el total. Cada canal: piezo -> puente Schottky -> C_MED -> divisor 1M/1M.
-// GPIO35 y GPIO36 son ADC1, input-only y sin pull-up interno: entradas
-// analogicas limpias. GPIO35 heredo la pista que dejo MPU2_INT al salir del bus.
-#define PZ1_ADC 35
-#define PZ2_ADC 36
-static const float PZ_DIV    = 2.0f;      // divisor 1M/1M -> V_cap = 2 x V_adc
-// C_MED y TAU_EF son valores MEDIDOS, no nominales, y hay que actualizarlos aqui
-// despues de calibrar cada placa. Por que importa:
-//  - El electrolitico es +-20% y su error entra directo y completo en E_alm, o
-//    sea pesa mas que cualquier perdida del circuito. Medir con LCR o por
-//    descarga contra una resistencia conocida.
-//  - TAU_EF es la fuga REAL del nodo, que tiene dos caminos en paralelo: el
-//    divisor (2M x 220u = 484 s, 2 uA a 4 V) y la fuga propia del electrolitico,
-//    del mismo orden o mayor a esa tension. Por eso 484 s es solo el limite
-//    superior y no se puede calcular en papel: se mide cargando el cap a ~4 V y
-//    registrando el decaimiento 10 min con este mismo firmware.
-// Ambos van a la cabecera del CSV para que el analisis en tierra sea
-// autocontenido. Valores abajo = nominales, PENDIENTES de calibracion.
-static const float PZ_C_MED  = 220e-6f;   // faradios (medido por unidad)
-static const float PZ_TAU_EF = 484.0f;    // segundos (medido; 484 = cota superior)
-#define MS_PIEZO 50                       // 20 Hz: el voltaje del cap sube lento
+// GPIO35 y GPIO36 (ADC1, input-only) quedaron LIBRES al retirarse el bloque de
+// cosecha piezoelectrica. Siguen cableados a J50.5 y J50.2 como lineas de
+// reserva: el conector y el arnes no cambiaron, esos dos pines simplemente ya no
+// llevan senal. Son entradas analogicas limpias si hace falta instrumentar algo.
 
 // Direcciones I2C
 #define ADDR_MPU1 0x68        // U21, AD0 -> GND
@@ -200,20 +180,6 @@ static volatile float    altAGL = 0, vvBaro = 0, presHPa = 0, tempC = 0;
 // la vuelve obligatoria). Se registra en el CSV, que es suficiente: la norma
 // admite "stored on-board or transmitted by radio".
 static volatile float    humRel = 0;
-// Voltaje en el capacitor de medicion de cada canal piezo, ya corregido por el
-// divisor. La energia se calcula en tierra:
-//
-//   E_alm = 1/2 C_med V^2   -> energia electrica neta ALMACENADA en el cap.
-//
-// No es "energia cosechada": entre la ceramica y el cap se pierde en los diodos
-// del puente, en la impedancia interna del piezo, en el divisor y en las fugas,
-// asi que E_alm <= E_gen <= E_mec y solo E_alm se mide. La energia que ENTRO al
-// cap se reconstruye en tierra integrando tambien la fuga:
-//
-//   E_in(t) = integral de  V ( C_med dV/dt + V/R_ef ) dt,  R_ef = TAU_EF/C_MED
-//
-// El error residual va en direccion conservadora (subestima).
-static volatile float    pz1V = 0, pz2V = 0;
 static volatile float    gPico = 0;      // |a| maximo desde el ultimo paquete
 static volatile float    vibRms = 0;     // RMS de alta frecuencia de |a|
 static volatile uint32_t nPerdidas = 0, nSaturadas = 0, nMuestras = 0;
@@ -483,7 +449,7 @@ static int siguienteVuelo() {
 // ===================== TAREA DE CASA (core 0) =====================
 
 static void taskCasa(void *arg) {
-  uint32_t tTelem = 0, tFlush = 0, tBloque = millis(), tBeep = 0, tCsv = 0, tPz = 0;
+  uint32_t tTelem = 0, tFlush = 0, tBloque = millis(), tBeep = 0, tCsv = 0;
   uint32_t seq = 0;
   String csvBuf;
   csvBuf.reserve(2048);
@@ -508,18 +474,6 @@ static void taskCasa(void *arg) {
       tBloque = millis();
     }
 
-    // ---- 1b. cosecha piezoelectrica a 20 Hz ----
-    // Va en esta tarea, NO en la de muestreo: una lectura de ADC del ESP32
-    // toma decenas de us y el presupuesto de 2000 us del tick ya esta ocupado
-    // por los dos MPU y el barometro. El voltaje del cap sube lento, asi que
-    // 20 Hz sobra. analogReadMilliVolts usa la calibracion de fabrica del chip,
-    // que es mucho mas fiel que escalar analogRead a mano.
-    if (millis() - tPz >= MS_PIEZO) {
-      tPz = millis();
-      pz1V = analogReadMilliVolts(PZ1_ADC) / 1000.0f * PZ_DIV;
-      pz2V = analogReadMilliVolts(PZ2_ADC) / 1000.0f * PZ_DIV;
-    }
-
     // ---- 2. GPS: drenar el UART siempre ----
     while (Serial2.available()) gps.encode(Serial2.read());
 
@@ -528,9 +482,9 @@ static void taskCasa(void *arg) {
       tCsv = millis();
       char l[256];
       snprintf(l, sizeof(l),
-               "%lu,%s,%.2f,%.2f,%.2f,%.2f,%.1f,%.2f,%.3f,%.3f,%.3f,%.6f,%.6f,%u,%.1f,%lu,%lu\n",
+               "%lu,%s,%.2f,%.2f,%.2f,%.2f,%.1f,%.2f,%.3f,%.6f,%.6f,%u,%.1f,%lu,%lu\n",
                (unsigned long)tCsv, NOMBRE_ESTADO[estado], altAGL, vvBaro,
-               presHPa, tempC, humRel, gPico, vibRms, pz1V, pz2V,
+               presHPa, tempC, humRel, gPico, vibRms,
                gps.location.lat(), gps.location.lng(),
                gps.satellites.value(), gps.altitude.meters(),
                (unsigned long)nPerdidas, (unsigned long)nSaturadas);
@@ -586,12 +540,6 @@ void setup() {
 
   Serial.println(F("\n=== IGNIS-1 vuelo dinamica ==="));
 
-  // ADC1 a 12 bits y atenuacion maxima: el divisor puede entregar hasta ~3 V
-  // al pin cuando el cap se carga por encima de 6 V.
-  analogReadResolution(12);
-  analogSetPinAttenuation(PZ1_ADC, ADC_11db);
-  analogSetPinAttenuation(PZ2_ADC, ADC_11db);
-
   Wire.begin(I2C_SDA, I2C_SCL, 400000);
 
   okMPU1 = mpuInit(ADDR_MPU1);
@@ -638,10 +586,7 @@ void setup() {
                   calibrado ? 1 : 0, axOff, ayOff, azOff, gxOff, gyOff, gzOff);
       fCsv.printf("# mpu1=%d mpu2=%d bme=%d reg=32B bloque=%dreg magic=IGN1 alt=AGL\n",
                   okMPU1, okMPU2, okBME, REG_POR_BLOQUE);
-      fCsv.printf("# piezo: C_med=%.1fuF divisor=%.1fx tau_ef=%.0fs (ambos MEDIDOS)"
-                  "  E_alm=0.5*C_med*V^2 = energia almacenada en el cap (cota inf de E_gen)\n",
-                  PZ_C_MED * 1e6f, PZ_DIV, PZ_TAU_EF);
-      fCsv.println("t_ms,estado,alt_m,vv_ms,P_hPa,T_C,HR_pct,gmax_g,vib_g,pz1_V,pz2_V,lat,lon,sats,gps_alt_m,perdidas,saturadas");
+      fCsv.println("t_ms,estado,alt_m,vv_ms,P_hPa,T_C,HR_pct,gmax_g,vib_g,lat,lon,sats,gps_alt_m,perdidas,saturadas");
     }
   }
 
@@ -683,16 +628,10 @@ void loop() {
 
   // fs es lo que logra el ESP32; fInt es lo que produce el MPU con su propio
   // reloj. Si difieren mucho, el cuello de botella es el I2C o la tarea.
-  // Los mJ del piezo son E_alm (energia almacenada en el cap ahora mismo), no la
-  // cosechada ni la acumulada: sirven para ver el shake test en vivo. El numero
-  // bueno sale del analisis en tierra, que ademas integra la fuga.
-  Serial.printf("[%s] fs=%.0f int1=%.0f Hz | buf=%u/%d | perdidas=%lu sat=%lu | alt=%.1f vv=%.1f vib=%.3f | pz=%.2f/%.2f V (E_alm %.2f/%.2f mJ) | bloques=%lu\n",
+  Serial.printf("[%s] fs=%.0f int1=%.0f Hz | buf=%u/%d | perdidas=%lu sat=%lu | alt=%.1f vv=%.1f vib=%.3f | bloques=%lu\n",
                 NOMBRE_ESTADO[estado], fs, fInt,
                 (unsigned)(BUF_BYTES - xStreamBufferSpacesAvailable(sb)), BUF_BYTES,
                 (unsigned long)nPerdidas, (unsigned long)nSaturadas,
                 altAGL, vvBaro, vibRms,
-                pz1V, pz2V,
-                0.5f * PZ_C_MED * pz1V * pz1V * 1000.0f,
-                0.5f * PZ_C_MED * pz2V * pz2V * 1000.0f,
                 (unsigned long)nBloque);
 }

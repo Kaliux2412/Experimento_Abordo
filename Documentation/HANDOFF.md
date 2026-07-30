@@ -17,11 +17,12 @@ antes de confiar en el apartado de estado.
 **Orden de lectura recomendado:**
 
 1. Este documento, completo. Da el mapa y las trampas.
-2. `Documentation/Experimento_v2_Dinamica_y_Piezo.md` — **el documento maestro del experimento**.
-   Qué se mide, el bloque piezo, mapa de pines, BOM completo, plan de pruebas.
-3. `KiCad/IGNIS-1/docs/Rediseno_v2_Dinamica.md` — diseño mecánico y reparto de placas.
-4. `Documentation/Cumplimiento_LASC_SCSM.md` — auditoría de las 96 cláusulas del reglamento.
-5. Solo si se toca firmware: `Firmware/Vuelo_Dinamica/README.md` y el `.ino`.
+2. `Documentation/Experimento_v3_Dinamica.md` — **el documento maestro del experimento**.
+   Qué se mide, mapa de pines, BOM completo, plan de pruebas.
+3. `Documentation/BOM_Sin_Piezo.md` — por qué se retiró el piezo y cómo se verificó el cambio.
+4. `KiCad/IGNIS-1/docs/Rediseno_v2_Dinamica.md` — diseño mecánico y reparto de placas.
+5. `Documentation/Cumplimiento_LASC_SCSM.md` — auditoría de las 96 cláusulas del reglamento.
+6. Solo si se toca firmware: `Firmware/Vuelo_Dinamica/README.md` y el `.ino`.
 
 **Regla que evita el 80 % de los errores en este repo:** hay muchos directorios obsoletos.
 Ver §6 antes de abrir cualquier archivo de KiCad.
@@ -36,18 +37,23 @@ de 2026**, en Iacanga, Brasil, dentro del cohete de la misión ID 22 del mismo e
 Se rige por el **Satellite Challenge Standards Manual, Edición 7 Revisión 2** (efectivo 27 jun 2026;
 copia local en `~/Downloads/`). Form factor **1C: Ø 66 mm × 105 mm, 200–400 g**.
 
-**El experimento a bordo mide dos cosas encadenadas:**
+**El experimento a bordo mide el ambiente vibratorio** que recibe la carga útil: espectro de
+vibración del quemado, choque de eyección y de apertura de paracaídas, oscilación y giro en
+descenso. El instrumento son **dos acelerómetros a 500 Hz** sobre apoyos rígidos.
 
-1. **El ambiente vibratorio** que recibe la carga útil: espectro de vibración del quemado, choque de
-   eyección y de apertura de paracaídas, oscilación y giro en descenso. Dos acelerómetros a 500 Hz.
-2. **Cuánta energía eléctrica** produce un cosechador piezoeléctrico expuesto a ese ambiente. Dos
-   voladizos sintonizados a frecuencias distintas (~80 y ~200 Hz).
+El entregable con más valor es la **transmisibilidad**: la razón entre lo que mide la computadora de
+vuelo del cohete en el fuselaje y lo que mide IGNIS-1 dentro de la carga útil. Hoy ese número se
+estima; con las dos mediciones se mide.
 
-El valor científico está en el **encadenamiento**: el espectro es la variable independiente, la
-energía la dependiente, y entre las dos hay un modelo físico que se valida. Se publica la predicción
-de antemano (~2 mJ en todo el vuelo, contra ~40 mJ que cuesta un solo paquete LoRa) y se mide.
-**Validar el modelo es resultado positivo aunque el número salga chico**, y por eso este experimento
-no puede "fallar" como falló el anterior.
+> ### ⚠️ El bloque piezoeléctrico se RETIRÓ el 2026-07-30
+> El experimento tenía una segunda mitad —cosecha piezoeléctrica, dos voladizos sintonizados a ~80
+> y ~200 Hz— que **ya no existe en el esquemático ni en el firmware**. Se retiró por **calendario,
+> no por física**: la mecánica del voladizo (armado, epóxica con 24 h de curado, sintonía iterativa
+> por masa punta, discos aún sin comprar) no cabía antes del cierre del 11 de agosto, y sus dos
+> zonas libres de 20 × 20 × 22 mm con posición obligada bloqueaban la colocación de la placa B.
+>
+> **Es una decisión pendiente de aprobación del grupo** —los piezos entraron a petición suya— y se
+> revierte con un comando. Todo el detalle, la verificación y el revert: `BOM_Sin_Piezo.md`.
 
 > **Historia que explica el diseño.** El experimento original era detección de condiciones de
 > incendio con un **MQ-135**, y **no funcionó**: el heater necesita 24–48 h de burn-in, consume
@@ -63,14 +69,13 @@ no puede "fallar" como falló el anterior.
 
 | Área | Estado | Detalle |
 |---|---|---|
-| Definición del experimento | 🟢 Cerrada | Confirmada por el equipo 2026-07-29 |
-| Firmware de vuelo | 🟢 Compila | 30 % flash, 8 % RAM. Sin probar en hardware con piezos |
-| Script de análisis | 🔴 **Incompleto** | **Ignora el CSV por completo → la mitad piezo no tiene análisis.** Ver §7.2 |
-| Esquemáticos (ambas placas) | 🟢 ERC 0 errores | 49 y 58 warnings, casi todos ruido. **1 stub `+3V3` al aire en la placa A** — ver §10 |
+| Definición del experimento | 🟡 Cerrada, con cambio reciente | Confirmada 2026-07-29; **piezo retirado 2026-07-30, falta ratificarlo con el grupo** |
+| Bloque piezo | ✅ **Retirado** | Fuera del esquemático y del firmware, con diff de netlist verificado. Ver `BOM_Sin_Piezo.md` |
+| Firmware de vuelo | 🟡 Podado, **sin compilar** | Compilaba en 30 % flash / 8 % RAM antes de la poda. `arduino-cli` no estaba instalado para reverificar |
+| Script de análisis | 🔴 **Incompleto** | **Ignora el CSV por completo.** Sigue siendo problema sin el piezo: presión, humedad y GPS viven solo ahí. Ver §7.2 |
+| Esquemáticos (ambas placas) | 🟢 ERC 0 errores | Placa A 49 warnings, placa B 42. **1 stub `+3V3` al aire en la placa A** — ver §10 |
 | PCB placa A (poder + cerebro) | 🟡 Colocada y ruteada | **Pero la validación de alturas era contra un perfil equivocado.** Ver §7.1 |
-| PCB placa B (sensores) | 🔴 **Sin colocar** | Los 16 footprints están estacionados fuera del contorno (x 175–350) |
-| Bloque piezo en el PCB | 🔴 **No existe** | `sub_piezo.kicad_sch` está hecho, pero falta F8 para bajarlo al PCB |
-| Voladizos piezo | 🔴 Sin fabricar | Diseño cerrado (§2.3 del doc maestro). Faltan las compras |
+| PCB placa B (sensores) | 🔴 **Sin colocar** | Los 16 footprints siguen fuera del contorno (x 175–350). **Ya sin la restricción del piezo** |
 | Cumplimiento LASC | 🟡 8 incumplimientos | 1 corregido, 7 abiertos. Ver §5 |
 | Compra de radios | ⛔ **BLOQUEADA** | Frecuencia sin coordinar con LASC. Ver §5 |
 | Rama git | — | `cumplimiento-lasc-y-tht`, 6 commits sobre `main`, **sin mergear** |
@@ -108,8 +113,8 @@ El 7.1 es `separación/2 + espesor del FR4` = 5.5 + 1.6. **Ese 1.6 es el que fal
 
 | | Placa A — `placa_poder_cerebro/` | Placa B — `placa_sensores/` |
 |---|---|---|
-| Contenido | ESP32 DevKit, TPS63020, LoRa RFM95, microSD, SMA, buzzer, LEDs, RBF | 2 × MPU6050, BME280, GPS NEO-6M, TP4056, bloque piezo, switch |
-| Componentes | 21 | 28 |
+| Contenido | ESP32 DevKit, TPS63020, LoRa RFM95, microSD, SMA, buzzer, LEDs, RBF | 2 × MPU6050, BME280, GPS NEO-6M, TP4056, switch |
+| Componentes | 21 | **10** (eran 28 con el piezo) |
 | Criterio del reparto | **EMI**: el conmutador y la radio lejos de los sensores analógicos | |
 
 Unidas por **J50**, un par macho-hembra 2×06 de 2.54 mm, 9 nets. El conector **no cambia** con el
@@ -124,54 +129,40 @@ rediseño v2.
 | NSS LoRa | 5 | MOSI | 23 |
 | LoRa RST | 14 | CS microSD | 13 |
 | DIO0 | 26 | MPU1_INT | 27 |
-| Buzzer | 25 | **Piezo canal 1** | **35** (ADC1_CH7) |
-| GPS_TX → RX2 | 16 | **Piezo canal 2** | **36** (ADC1_CH0) |
-| LED status | 4 | Libres | 21, 22, 34, 39 |
+| Buzzer | 25 | LED status | 4 |
+| GPS_TX → RX2 | 16 | Libres | 21, 22, 34, 39, **35, 36** |
 
-GPIO35 y 36 son *input-only* y sin pull-up interno: entradas analógicas limpias.
+GPIO35 y 36 son *input-only* y sin pull-up interno: entradas analógicas limpias. Quedaron libres al
+retirarse el piezo, pero **siguen cableados a `J50.5` y `J50.2`** — la placa A no se tocó porque ya
+está colocada y ruteada. Son dos líneas de reserva con entrada ADC en el otro extremo.
 
-### 3.4 El bloque piezo
+### 3.4 El conector J50
 
-Por canal: `piezo → puente Schottky 4× 1N5819 → C_med 220 µF → divisor 1M/1M → ADC`, con 100 nF a la
-salida del divisor.
+Pinout final, sin cambios respecto al diseño con piezo salvo que los pines 2 y 5 quedaron libres:
 
-**El disco piezo no viene con trampolín — hay que armarlo.** Es un disco de latón de ~0.25 mm con
-cerámica pegada de fábrica **en una sola cara**. El diseño usa **el disco mismo como viga**
-(no hay shim aparte) y **discos de Ø20 mm, no Ø27**: acostado, el de 27 mm se pasa 4.6 mm del tubo.
-
-Todo el detalle de armado —escuadra en L, prensado de la raíz sin taladrar el disco, epóxica y
-adhesivos prohibidos, sintonía por masa punta— está en **§2.3 del documento maestro**. No re-derivar.
+```
+ 1  VSW        2  libre (era PZ2_V)
+ 3  GND        4  GND
+ 5  libre      6  +3V3    (5 era PZ1_V)
+ 7  EN_RBF     8  SDA
+ 9  SCL       10  MPU1_INT
+11  GPS_TX    12  GPS_RX
+```
 
 ---
 
-## 4. Definiciones del experimento que no se deben confundir
+## 4. Sección retirada — definiciones de energía del piezo
 
-Esto se corrigió el 2026-07-30 tras una objeción externa, y es la clase de error que un juez detecta
-en diez segundos. Hay **tres energías** y **solo una se mide**:
+Esta sección definía las tres energías del experimento de cosecha (`E_mec`, `E_gen`, `E_alm`) y por
+qué solo se medía la última. **Ya no aplica: el bloque piezo se retiró el 2026-07-30.**
 
-| Símbolo | Qué es | ¿Se mide? |
-|---|---|---|
-| `E_mec` | Energía mecánica que entra al voladizo | No |
-| `E_gen` | Energía eléctrica que sale de la cerámica | No |
-| **`E_alm`** | **Energía eléctrica neta almacenada en `C_med`** = ½·C·V² | **Sí** |
+Se conserva el número de sección para no romper las referencias cruzadas de §5 en adelante. La
+física sigue siendo correcta y está en `Experimento_v2_Dinamica_y_Piezo.md` §1.1 por si el grupo
+revierte la decisión.
 
-`E_alm ≤ E_gen ≤ E_mec`. **Nunca llamarle "energía cosechada" a secas.**
-
-**Y eso refuerza la conclusión, no la debilita:** `E_alm` es cota inferior de lo generado **y cota
-superior de lo entregable a una carga real** (cualquier regulador añade pérdidas y umbral de
-arranque). Los 2 mJ son el mejor caso, así que "el piezo no puede alimentar un CanSat" **no depende
-del balance de pérdidas**.
-
-Dos fuentes de error, en orden de peso:
-
-1. **Tolerancia de `C_med`: ±20 %**, y entra directo y completo en `E_alm`. Pesa más que cualquier
-   pérdida del circuito. → **medir C por unidad** y escribir el valor real en el firmware.
-2. **Fuga.** Tiene **dos caminos en paralelo**: el divisor (2 MΩ × 220 µF = 484 s) y la **fuga propia
-   del electrolítico**, del mismo orden o mayor a 4 V. Por eso 484 s es solo cota superior y `τ_ef`
-   **se mide**, no se calcula.
-
-Ambos valores viven en `PZ_C_MED` y `PZ_TAU_EF` del firmware y se copian a la cabecera del CSV, para
-que el archivo de vuelo sea autocontenido.
+> **La lección que sí sobrevive**, y que aplica a cualquier cantidad que se reporte: nombrar con
+> precisión lo que se midió, no lo que se quiso medir. Aquel error —llamar "energía cosechada" a lo
+> que era energía almacenada en un capacitor— lo detecta un juez en diez segundos.
 
 ---
 
@@ -221,7 +212,7 @@ KiCad/IGNIS-1/placa_poder_cerebro/     ← PLACA A. Colocada y ruteada
     sub_cerebro.kicad_sch  sub_energia.kicad_sch  sub_rf.kicad_sch
 KiCad/IGNIS-1/placa_sensores/          ← PLACA B. Sin colocar
     placa_sensores.kicad_sch
-    sub_sensores.kicad_sch  sub_carga.kicad_sch  sub_piezo.kicad_sch  ← el piezo vive aquí
+    sub_sensores.kicad_sch  sub_carga.kicad_sch
 KiCad/IGNIS-1/footprints/IGNIS1.pretty/   footprints custom
 KiCad/IGNIS-1/docs/Rediseno_v2_Dinamica.md
 Firmware/Vuelo_Dinamica/               ← firmware de vuelo
@@ -239,7 +230,9 @@ Documentation/                          ← toda la documentación vigente
 | `KiCad/Project/` | Proyecto original, anterior a IGNIS-1 |
 | Cualquier `.history/` | Autoguardado del editor |
 | `Documentation/BOM_Experimento_Incendios.md` | Experimento MQ-135 cancelado |
-| `Documentation/Experimento_Dinamica_Vuelo.md` | v1 del experimento, **anterior al piezo**. Útil para el diseño del firmware, superado en lo demás |
+| `Documentation/Experimento_Dinamica_Vuelo.md` | v1 del experimento, **anterior al piezo**. Superado por el v3, que es su mismo alcance mejor documentado |
+| `Documentation/Experimento_v2_Dinamica_y_Piezo.md` | **v2, con piezo. Superado el 2026-07-30 por el v3.** Se conserva solo por si el grupo revierte el retiro: su §2.3 tiene el diseño completo del voladizo |
+| `KiCad/IGNIS-1/placa_sensores/sub_piezo.kicad_sch` | Hoja del bloque piezo, **ya fuera de la jerarquía**. No la carga KiCad ni aparece en el netlist |
 | `Documentation/Propuesta_Experimento_Dinamica.md` | v1 de la propuesta, superada por `Propuesta_Experimento_v2.md` |
 | `KiCad/IGNIS-1/docs/Split_2_Placas.md` | v1 del split. **Su tabla de alturas está marcada como errónea** |
 
@@ -247,7 +240,8 @@ Documentation/                          ← toda la documentación vigente
 
 | Archivo | Para qué |
 |---|---|
-| `Experimento_v2_Dinamica_y_Piezo.md` | **Documento maestro.** Experimento, piezo, pines, BOM, pruebas |
+| `Experimento_v3_Dinamica.md` | **Documento maestro.** Experimento, pines, BOM, pruebas |
+| `BOM_Sin_Piezo.md` | Registro del retiro del piezo, su verificación y cómo revertirlo |
 | `Propuesta_Experimento_v2.md` | Propuesta breve y no técnica, para asesores y jueces |
 | `Cumplimiento_LASC_SCSM.md` | Auditoría de las 96 cláusulas |
 | `Resumen_Cumplimiento_para_Grupo.md` | Versión condensada de lo anterior, para reuniones |
@@ -271,44 +265,45 @@ ancho, donde hay **18.02 mm** libres y el DevKit con zócalo torneado necesita *
 - **Consecuencia:** la afirmación "colocación de la placa A validada geométricamente" de documentos
   previos **ya no vale**. Repetir la validación con la tabla de §3.1. El resto de componentes sí pasa.
 
-### 7.2 🔴 Análisis del piezo — no existe
+### 7.2 🔴 El análisis no lee el CSV
 
 `Firmware/Vuelo_Dinamica/analisis_vuelo.py` **ignora el CSV por completo**: el docstring anuncia
-`analisis_vuelo.py vuelo000.bin [vuelo000.csv]` pero `sys.argv[2]` no se lee nunca. El `.bin` a
-500 Hz solo trae acelerómetros; `pz1_V`, `pz2_V`, `HR_pct`, presión y GPS viven **solo en el CSV**.
+`analisis_vuelo.py vuelo000.bin [vuelo000.csv]` pero `sys.argv[2]` no se lee nunca.
+
+> ⚠️ **Esto NO se resolvió al quitar el piezo, y es fácil creer que sí.** El `.bin` a 500 Hz solo
+> trae acelerómetros. `HR_pct`, presión y GPS viven **solo en el CSV**, y de ellos dependen el
+> entregable 4 (tasa de caída y desempeño del paracaídas) y el 5 (objetivo mínimo de misión,
+> SAT 1.1.2). Sin parser de CSV faltan dos entregables.
 
 Falta:
 
-1. Parser del CSV **incluyendo las líneas `#` de cabecera**, de donde salen `C_med`, el divisor y
-   `τ_ef` de esa unidad. No hardcodear: eso es lo que hace autocontenido al archivo.
-2. `E_alm(t) = ½·C_med·V²` y la energía que **entró** al capacitor:
-   `E_in(t) = ∫ V·(C_med·dV/dt + V/R_ef) dt`, con `R_ef = τ_ef / C_med`.
-   ⚠️ `dV/dt` numérico sobre 20 Hz con ruido de ADC: **suavizar antes de derivar** (Savitzky-Golay
-   o media móvil) o el término de fuga se ahoga en ruido.
-3. Energía acumulada **por fase** (BOOST / COAST / DESCENSO). El total solo no responde nada.
-   Requiere alinear los tiempos de fase del `.bin` con la marca de tiempo del CSV — **relojes
-   distintos**.
-4. Modelo de cosecha para el entregable 6: espectro medido → `E_alm` predicha (con V_f del puente y
-   fuga) → contra la medida. Hoy no existe en código.
-5. Lámina `piezo.png` y renglones de `resumen.txt`.
-6. Seguir corriendo **sin CSV**, saltándose la sección piezo sin reventar.
+1. Parser del CSV **incluyendo las líneas `#` de cabecera**, donde van banderas de sensores y
+   offsets de calibración.
+2. Alinear los tiempos de fase del `.bin` (BOOST / COAST / DESCENSO) con la marca de tiempo del
+   CSV — **corren en relojes distintos**.
+3. Perfil barométrico de descenso, frecuencia pendular y giro acumulado a partir de las columnas
+   del CSV, más la traza GPS.
+4. Que siga corriendo **sin CSV** sin reventar, saltándose esa sección.
 
-~150 líneas. Los puntos 1–3 se pueden escribir y validar **ya** contra un CSV sintético (rampa RC
-conocida → verificar que la integral recupera la energía inyectada), sin esperar al shake test.
+Lo que se fue con el piezo era la parte difícil —suavizado Savitzky-Golay antes de derivar, la
+integral de fuga, el modelo de cosecha—. Lo que queda es un parser y sus gráficas, y **se puede
+escribir y validar ya** contra un CSV sintético, sin esperar al shake test.
 
 ### 7.3 🔴 Colocar y rutear la placa B
 
 Los 16 footprints están estacionados fuera del contorno (x 175–350); solo los 6 barrenos están
 dentro. Además:
 
-- Los componentes del piezo **no están en el `.kicad_pcb`** — falta **F8** tras crear
-  `sub_piezo.kicad_sch`.
-- `R20`/`R21` siguen como **SMD 0805** en el PCB pese al cambio a THT del esquemático.
+- **Falta F8 para bajar el retiro del piezo al `.kicad_pcb`.** El esquemático ya no tiene los 18
+  componentes, pero el PCB sí. No hay CLI de esquemático → PCB: es manual, en la GUI.
 - F8 debe correrse con **"Replace footprints with those specified in the schematic" ENCENDIDO** y
   **"delete footprints with no symbol" APAGADO**.
-- Zona libre por canal piezo: **20 × 20 mm en planta, 22 mm de alto**, centro a **±9.9 mm de la línea
-  central**, y **fuera de las bandas de U21/U25** (Y = 33 y 67, posición obligatoria).
+- `R20`/`R21` siguen como **SMD 0805** en el PCB pese al cambio a THT del esquemático.
 - En placa A falta F8 también, y **voltear C30 y C31 al frente**.
+
+✅ **Ya no aplica la restricción que dominaba esta colocación**: las dos zonas libres de 20 × 20 mm
+en planta × 22 mm de alto, con centro obligado a ±9.9 mm de la línea central y fuera de las bandas
+de U21/U25. La placa B es ahora una colocación ordinaria de 7 módulos y 3 componentes THT.
 
 ### 7.4 🟡 Compuertas antes de fabricar
 
@@ -317,7 +312,7 @@ dentro. Además:
 | GPS con fix real a **3.3 V** | Protoboard | Se eliminó el riel de +5 V; el bring-up solo verificó NMEA sin antena |
 | Primer modo de la placa **> 400 Hz** | Golpe seco a la placa montada + FFT del propio MPU | Si la placa resuena en la banda de interés, se mide el PCB en vez del cohete |
 | Pull-ups del GY-521 | Multímetro, SDA→VCC | `R20`/`R21` están **DNP** asumiendo que el módulo ya los trae |
-| `C_med` y `τ_ef` por canal | LCR / descarga; y decaimiento de 10 min | Dominan el error de la energía. Ver §4 |
+| **Compilar el firmware** | `arduino-cli compile --fqbn esp32:esp32:esp32` | La poda del piezo **no se verificó compilando** — no había `arduino-cli` instalado |
 
 ### 7.5 🟡 Pendientes no técnicos
 
@@ -326,8 +321,10 @@ dentro. Además:
 - **Pedir al equipo del cohete: Fs, rango ±g y configuración del DLPF de su computadora de vuelo.**
   Sin eso no se sostiene el argumento contra la objeción de "duplicación" (ver §8).
 - **Resolver la altura de 105 mm** contra placas de 100 mm.
+- **Ratificar con el grupo el retiro del piezo.** Entró a petición suya; la decisión final es de
+  equipo y hoy está aplicada pero no aprobada.
 - Comprar: microSD (ALTA), lámina rígida de 1 mm + soldadura sin plomo (ALTA), fabricación de los
-  2 PCB (ALTA), segundo MPU6050, separadores M2.5, tira hembra torneada, bloque piezo completo.
+  2 PCB (ALTA), segundo MPU6050, separadores M2.5, tira hembra torneada.
 
 ---
 
@@ -344,13 +341,16 @@ duplicar un **entregable** es lo que mata una propuesta. Dos argumentos concreto
 2. Si la FC muestrea a ~100 Hz con DLPF ancho, sus datos arriba de 50 Hz están **aliaseados**.
    ⚠️ **Esto no se puede afirmar hasta tener los parámetros de la FC** (§7.5).
 
+**Ninguno de los dos argumentos dependía del piezo**, así que el retiro no debilita la respuesta.
+
 **Alternativas que el grupo propuso y se descartaron, con su razón** (para no re-litigarlas):
 
 - **Cosecha con LTC3588 como sistema de energía.** ~2 mJ en todo el vuelo contra 40 mJ de un paquete
   LoRa. Además el LTC3588 necesita cargar su cap de entrada a ~4 V antes de habilitar salida: con
   corrientes de µA **podía no encender nunca** en 3 minutos — el modo de falla del MQ-135 otra vez.
-  Sourcing (Analog Devices, MSOP-10) fuera de calendario. **Se rescató como medición pasiva**, que es
-  el bloque actual.
+  Sourcing (Analog Devices, MSOP-10) fuera de calendario. Se rescató como **medición pasiva**, que
+  fue el bloque piezo — **y ese bloque también se retiró el 2026-07-30**, por calendario de
+  fabricación mecánica, no por física. Ver `BOM_Sin_Piezo.md`.
 - **AeroRelay (CanSat como repetidor LoRa).** Duplica la misión secundaria obligatoria, necesita un
   nodo terrestre a kilómetros con permisos, y en terreno plano como Iacanga el enlace directo **no
   falla** → la comparación no muestra nada sin degradar el directo a propósito.
@@ -411,7 +411,7 @@ kicad-cli sch erc KiCad/IGNIS-1/placa_sensores/placa_sensores.kicad_sch
 kicad-cli sch export netlist --output /tmp/antes.net <hoja raíz>
 
 # PDF de un documento
-cd Documentation && ./build_pdf.sh Experimento_v2_Dinamica_y_Piezo.md
+cd Documentation && ./build_pdf.sh Experimento_v3_Dinamica.md
 ```
 
 ⚠️ **Gotcha de `kicad-cli`:** reporta `unrouted=0` cuando al PCB le falta la tabla de nets. Un cero
@@ -422,9 +422,14 @@ ahí **no significa que esté ruteado**.
 | Placa | Errores | Warnings | Desglose |
 |---|---|---|---|
 | A — poder + cerebro | **0** | 49 | 34 `lib_symbol_mismatch` · 14 `endpoint_off_grid` · **1 `unconnected_wire_endpoint`** |
-| B — sensores | **0** | 58 | 40 `endpoint_off_grid` · 18 `lib_symbol_mismatch` |
+| B — sensores | **0** | **42** | 22 `endpoint_off_grid` · 18 `lib_symbol_mismatch` · 2 `isolated_pin_label` |
 
 `lib_symbol_mismatch` y `endpoint_off_grid` son ruido preexistente y no bloquean.
+
+La placa B bajó de 58 a 42 warnings al retirarse el piezo (se fueron 18 `endpoint_off_grid` de sus
+wires). Los **2 `isolated_pin_label` nuevos son esperados**: son `PZ1_V` y `PZ2_V` convertidos en
+nets de un solo nodo sobre `J50.5` y `J50.2`, o sea las dos líneas de reserva. **La placa A no se
+tocó** y su cifra es idéntica a la línea base.
 
 > ⚠️ **El `unconnected_wire_endpoint` de la placa A sí merece revisión.** Es un tramo horizontal de
 > 3.81 mm con un símbolo `+3V3` (`#PWR_BP1_D01`) en un extremo y **el otro extremo al aire**, en la
@@ -450,23 +455,45 @@ Un asistente **no** debe resolver estas por su cuenta:
 
 ---
 
-## 12. Qué cambió el 2026-07-30 (la sesión más reciente)
+## 12. Qué cambió el 2026-07-30
 
-Por si el `git log` todavía no lo refleja — **estos cambios están sin commitear**:
+Dos sesiones el mismo día. La primera quedó en el commit `84ab43b`; **la segunda está sin
+commitear**.
 
-| Archivo | Cambio |
-|---|---|
-| `Experimento_v2_Dinamica_y_Piezo.md` | §1.1 nueva con la distinción `E_alm`/`E_gen`/`E_mec` y el argumento de doble cota · §2.1 con la tolerancia de `C_med` · nota de fuga reescrita (dos caminos, `τ_ef` medido) · entregables 5–7 reformulados · §2.3 **reescrita completa** (disco = viga, Ø20, escuadra en L, adhesivos) · §6 con la integral de corrección · §7 con dos pruebas de calibración nuevas · BOM actualizado |
-| `Vuelo_Dinamica.ino` | `PZ_TAU_EF` nuevo · comentarios de `E_alm` con la cadena de desigualdades · cabecera del CSV con `τ_ef` y ambos marcados como MEDIDOS · diagnóstico serial etiquetado `E_alm` |
-| `Rediseno_v2_Dinamica.md` | §2.0 nueva con el **perfil de alturas corregido** y §2.0.1 con el hallazgo del DevKit |
-| `Split_2_Placas.md` | Su tabla de alturas marcada como **⛔ ERRÓNEA** |
-| `HANDOFF.md` | Este documento |
+### 12.1 Primera sesión — commit `84ab43b`
 
-**Hallazgos de esa sesión, en orden de importancia:**
+Corrección del perfil de alturas, el montaje del piezo y la definición de energía. Hallazgos, en
+orden de importancia:
 
 1. El perfil de altura libre estaba mal en **los dos** documentos mecánicos, por razones distintas
    que se acumulaban hasta 3.4 mm, siempre en dirección insegura. **El DevKit no cabe donde está.**
-2. El disco piezo de **Ø27 no cabe** acostado; hay que comprar Ø20.
+   Sigue sin resolverse — ver §7.1.
+2. El disco piezo de **Ø27 no cabe** acostado.
 3. La §2.3 anterior describía un montaje **físicamente imposible** (disco de 27 mm sobre una tira de
    6 mm).
-4. `analisis_vuelo.py` **nunca lee el CSV** → la mitad piezo del experimento no tiene análisis.
+4. `analisis_vuelo.py` **nunca lee el CSV**. Sigue sin resolverse — ver §7.2.
+
+### 12.2 Segunda sesión — retiro del piezo, SIN COMMITEAR
+
+| Archivo | Cambio |
+|---|---|
+| `placa_sensores.kicad_sch` | **Retirado el nodo `(sheet)` de `sub_piezo`** (39 líneas). Diff de netlist verificado: desaparecen exactamente `C50–C53`, `D10–D17`, `J3`, `J4`, `R50–R53` y nada más |
+| `Vuelo_Dinamica.ino` | Podado el bloque piezo: `PZ_C_MED`, `PZ_TAU_EF`, `PZ_DIV`, `MS_PIEZO`, pines, muestreo, atenuación del ADC, cabecera y diagnóstico. **CSV de 17 → 15 columnas** |
+| `Experimento_v3_Dinamica.md` | **NUEVO documento maestro** |
+| `Experimento_v2_Dinamica_y_Piezo.md` | Marcado ⛔ superado |
+| `BOM_Sin_Piezo.md` | **NUEVO**: registro del retiro, verificación y revert |
+| `Propuesta_Experimento_v2.md` | Entregables 5–7 sustituidos, §4 reformulada, costos y estado al día |
+| `Rediseno_v2_Dinamica.md` | Renglón del disco piezo marcado como retirado |
+| `HANDOFF.md` | Este documento |
+
+**Lo que quedó pendiente de esa sesión:**
+
+1. ⚠️ **El firmware no se compiló** — `arduino-cli` no estaba instalado. Solo verificación estática
+   (balance de llaves, coincidencia de especificadores `printf` con argumentos, cero referencias
+   colgantes).
+2. ⚠️ **Falta F8 en la placa B** para bajar el retiro al `.kicad_pcb`.
+3. **El grupo no ha ratificado el retiro.**
+
+**Corrección de un error propio de esa sesión, por si aparece en algún borrador:** se afirmó primero
+que las señales de piezo *no* cruzaban `J50`. Es falso — iban por `J50.5` y `J50.2` hasta GPIO35/36.
+El netlist lo desmintió antes de que el error llegara a ningún documento final.

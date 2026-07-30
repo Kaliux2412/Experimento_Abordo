@@ -6,6 +6,20 @@ date: "29 de julio de 2026"
 
 # IGNIS-1 v2 — Ambiente vibratorio del vuelo y cosecha de energía
 
+> # ⛔ DOCUMENTO SUPERADO — NO EDITAR, NO CITAR
+>
+> **Superado el 2026-07-30 por `Experimento_v3_Dinamica.md`.** El bloque de cosecha piezoeléctrica
+> se retiró del diseño por calendario: el esquemático y el firmware ya no lo tienen.
+>
+> Todo lo que este documento dice sobre el **piezo** (§1.1, §2 completa, entregables 5–7, el BOM de
+> la placa B, las pruebas de `C_med` y `τ_ef`) **ya no describe el diseño**. El resto del contenido
+> se migró íntegro al v3.
+>
+> Se conserva por dos razones: documenta el diseño del voladizo por si el grupo revierte la
+> decisión, y el análisis de `E_alm` / `E_gen` / `E_mec` de §1.1 sigue siendo correcto como física.
+>
+> **Registro del retiro y su verificación: `BOM_Sin_Piezo.md`.**
+
 ## 1. Qué mide el experimento
 
 Dos preguntas encadenadas, que forman **un solo experimento**:

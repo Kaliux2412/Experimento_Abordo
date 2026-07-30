@@ -93,7 +93,7 @@ h(x) = √(R_util² − x²) − (d/2 + t)     con R_util = 31.5 y d/2 + t = 7.1
 | ESP32 DevKit + zócalo torneado | 18.5 mm | **±18.3 mm** |
 | Electrolítico radial D6.3 acostado / de pie | 11 mm | ±26.0 mm |
 | GPS / TP4056 / LoRa / microSD | 4–6 mm | ±29 (todo el ancho) |
-| Disco piezo Ø20 acostado (§2.3.3 del doc del experimento) | 22 mm de banda | ±9.9 mm |
+| ~~Disco piezo Ø20 acostado~~ | — | **Retirado el 2026-07-30**, ver `BOM_Sin_Piezo.md` |
 
 ### 2.0.1 ⚠️ El DevKit no cabe donde está — mover 0.65 mm
 
