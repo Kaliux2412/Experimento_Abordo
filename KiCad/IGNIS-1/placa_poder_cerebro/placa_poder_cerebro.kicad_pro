@@ -650,36 +650,28 @@
       {
         "filename": "placa_poder_cerebro.kicad_sch",
         "name": "placa_poder_cerebro",
-        "uuid": "c028edc6-cd64-4f77-b099-9574a6409b26"
+        "uuid": "056b4bf0-f956-4d47-b9c4-62d3eb9b7513"
       }
     ],
-    "used_designators": "#PWR_M4_B1,#PWR_M2_B1,#PWR_S11_E1,#PWRF_GND1_D1,#PWR_K3_D1,#PWR_S18_E1,#PWR_M21_B1,#PWR_M10_B1,#PWR_K2_D1,#PWR_M1_B1,#PWR_S3_E1,#PWR_M8_B1,#FLGB_GND1_D1,#FLGB_3V3_E1,#PWR_K7_D1,#PWR_M27_B1,#PWR_M6_B1,#PWR_K4_D1,#PWR_M7_B1,#PWRF_3V3_E1,#PWR_M28_B1,#PWRF_3V3_D1,#PWR_S10_E1,#PWR_S19_E1,#FLG01_C1,#PWR_M26_B1,#PWR_K13_D1,#PWR_K10_D1,#PWR_K1_D1,#PWR_M9_B1,#PWR_S9_E1,#PWR_S12_E1,#PWR_K5_D1,#PWR_M29_B1,#PWR_M025_C1,#PWR_M11_B1,#PWR_M23_B1,#PWR_S4_E1,#FLGX1_E1,#PWR_K9_D1,#PWR_K12_D1,#PWR_K11_D1,#PWRF_GND1_E1,#FLG_GNDF1_B1,#FLG02_A1,#FLGX1_B1,#FLGB_GND1_E1,#PWR_M3_B1,#PWR_M024_C1,#PWR_M20_B1,#PWR_S13_E1,#FLGB_3V3_D1,#PWR_S5_E1,#FLG02_C1,#PWR_K6_D1,#PWR_S1_E1,#FLG03_A1,#PWR_K8_D1,#FLG01_A1,#PWR_S2_E1,#PWR_S7_E1,#PWR_M22_B1,#FLG_GND1_B1,#PWR_BP1_D1",
+    "used_designators": "#FLG_GNDF1_B1,#PWRF_GND1_E1,#PWR_K11_D1,#PWR_M2_B1,#PWR_M8_B1,#FLG_GND1_B1,#PWR_BP1_D1,#PWR_S11_E1,#FLG01_A1,#FLG03_A1,#PWR_K8_D1,#PWR_S1_E1,#PWR_S10_E1,#PWRF_3V3_D1,#PWR_S3_E1,#PWR_M1_B1,#FLGB_GND1_D1,#FLGB_3V3_E1,#PWR_M20_B1,#PWR_M10_B1,#PWR_K2_D1,#PWR_M024_C1,#PWR_M3_B1,#FLG02_A1,#FLGX1_B1,#PWR_S19_E1,#FLG01_C1,#PWR_M26_B1,#PWR_M22_B1,#PWR_S7_E1,#FLGB_GND1_E1,#PWR_S2_E1,#PWR_M4_B1,#PWR_M7_B1,#PWRF_3V3_E1,#PWR_M28_B1,#PWR_K1_D1,#PWR_K10_D1,#PWR_K4_D1,#PWR_M6_B1,#PWR_K12_D1,#FLGX1_E1,#PWR_K9_D1,#PWR_K13_D1,#PWRF_GND1_D1,#PWR_K3_D1,#PWR_S5_E1,#FLG02_C1,#PWR_K6_D1,#PWR_M27_B1,#PWR_K7_D1,#PWR_M21_B1,#PWR_S18_E1,#PWR_S9_E1,#PWR_M9_B1,#PWR_S12_E1,#FLGB_3V3_D1,#PWR_S13_E1,#PWR_K5_D1,#PWR_M29_B1,#PWR_M025_C1,#PWR_M11_B1,#PWR_M23_B1,#PWR_S4_E1",
     "variants": []
   },
   "sheets": [
     [
-      "c028edc6-cd64-4f77-b099-9574a6409b26",
-      "placa_unificada"
-    ],
-    [
-      "e848ae39-1eff-4027-ab4f-2c200e326771",
-      "carga"
-    ],
-    [
-      "f01c4f21-4a63-440c-b5ba-f3f94f47fdc1",
-      "cerebro"
+      "056b4bf0-f956-4d47-b9c4-62d3eb9b7513",
+      "placa_poder_cerebro"
     ],
     [
       "07f1ebb3-cf8b-4b40-b388-f7335ad4b6d1",
       "energia"
     ],
     [
-      "20fd1076-804b-4dd0-81ff-862a289b52fe",
-      "rf"
+      "f01c4f21-4a63-440c-b5ba-f3f94f47fdc1",
+      "cerebro"
     ],
     [
-      "e43abde8-b5db-45a0-a848-b40ed708648a",
-      "sensores"
+      "20fd1076-804b-4dd0-81ff-862a289b52fe",
+      "rf"
     ]
   ],
   "text_variables": {},

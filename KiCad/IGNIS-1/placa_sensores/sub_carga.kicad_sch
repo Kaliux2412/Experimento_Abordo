@@ -1482,7 +1482,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/14655397-9f4f-46e2-9375-6a6ec8cbadec"
 					(reference "J1")
 					(unit 1)
 				)
@@ -1558,7 +1558,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/14655397-9f4f-46e2-9375-6a6ec8cbadec"
 					(reference "#FLG03_A01")
 					(unit 1)
 				)
@@ -1634,7 +1634,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/14655397-9f4f-46e2-9375-6a6ec8cbadec"
 					(reference "#FLG01_A01")
 					(unit 1)
 				)
@@ -1712,7 +1712,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/14655397-9f4f-46e2-9375-6a6ec8cbadec"
 					(reference "SW1")
 					(unit 1)
 				)
@@ -1796,7 +1796,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/14655397-9f4f-46e2-9375-6a6ec8cbadec"
 					(reference "U40")
 					(unit 1)
 				)
@@ -1874,7 +1874,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/14655397-9f4f-46e2-9375-6a6ec8cbadec"
 					(reference "J2")
 					(unit 1)
 				)

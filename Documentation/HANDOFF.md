@@ -71,11 +71,11 @@ estima; con las dos mediciones se mide.
 |---|---|---|
 | Definición del experimento | 🟡 Cerrada, con cambio reciente | Confirmada 2026-07-29; **piezo retirado 2026-07-30, falta ratificarlo con el grupo** |
 | Bloque piezo | ✅ **Retirado** | Fuera del esquemático y del firmware, con diff de netlist verificado. Ver `BOM_Sin_Piezo.md` |
-| Firmware de vuelo | 🟡 Podado, **sin compilar** | Compilaba en 30 % flash / 8 % RAM antes de la poda. `arduino-cli` no estaba instalado para reverificar |
+| Firmware de vuelo | 🟢 **Compila** | Verificado 2026-07-30 tras la poda: **29 % flash / 8 % RAM** (era 30 / 8) |
 | Script de análisis | 🔴 **Incompleto** | **Ignora el CSV por completo.** Sigue siendo problema sin el piezo: presión, humedad y GPS viven solo ahí. Ver §7.2 |
 | Esquemáticos (ambas placas) | 🟢 ERC 0 errores | Placa A 49 warnings, placa B 42. **1 stub `+3V3` al aire en la placa A** — ver §10 |
-| PCB placa A (poder + cerebro) | 🟡 Colocada y ruteada | **Pero la validación de alturas era contra un perfil equivocado.** Ver §7.1 |
-| PCB placa B (sensores) | 🔴 **Sin colocar** | Los 16 footprints siguen fuera del contorno (x 175–350). **Ya sin la restricción del piezo** |
+| PCB placa A (poder + cerebro) | 🔴 Colocada, **SIN RUTEAR** | ⚠️ **Las 421 pistas que tenía se destruyeron en el commit `456c74d`.** Ver §7.0. Además la validación de alturas era contra un perfil equivocado, §7.1 |
+| PCB placa B (sensores) | 🔴 **Sin colocar y sin rutear** | 18 footprints (F8 corrido 2026-07-30), aún fuera del contorno. Sus 30 pistas también se perdieron en `456c74d` |
 | Cumplimiento LASC | 🟡 8 incumplimientos | 1 corregido, 7 abiertos. Ver §5 |
 | Compra de radios | ⛔ **BLOQUEADA** | Frecuencia sin coordinar con LASC. Ver §5 |
 | Rama git | — | `cumplimiento-lasc-y-tht`, 6 commits sobre `main`, **sin mergear** |
@@ -133,8 +133,9 @@ rediseño v2.
 | GPS_TX → RX2 | 16 | Libres | 21, 22, 34, 39, **35, 36** |
 
 GPIO35 y 36 son *input-only* y sin pull-up interno: entradas analógicas limpias. Quedaron libres al
-retirarse el piezo, pero **siguen cableados a `J50.5` y `J50.2`** — la placa A no se tocó porque ya
-está colocada y ruteada. Son dos líneas de reserva con entrada ADC en el otro extremo.
+retirarse el piezo, pero **siguen cableados a `J50.5` y `J50.2`** — la placa A no se tocó para no
+alterar su colocación ni el pinout del conector. Son dos líneas de reserva con entrada ADC en el otro
+extremo. (El motivo original citaba que la placa A "ya está ruteada"; **no lo está** — ver §7.0.)
 
 ### 3.4 El conector J50
 
@@ -207,7 +208,7 @@ cometer aquí.**
 ### ✅ Vivo — el diseño actual
 
 ```
-KiCad/IGNIS-1/placa_poder_cerebro/     ← PLACA A. Colocada y ruteada
+KiCad/IGNIS-1/placa_poder_cerebro/     ← PLACA A. Colocada, SIN rutear (ver 7.0)
     placa_poder_cerebro.kicad_sch      raíz jerárquica
     sub_cerebro.kicad_sch  sub_energia.kicad_sch  sub_rf.kicad_sch
 KiCad/IGNIS-1/placa_sensores/          ← PLACA B. Sin colocar
@@ -251,6 +252,31 @@ Documentation/                          ← toda la documentación vigente
 ---
 
 ## 7. Trabajo pendiente, en orden
+
+### 7.0 🔴 Ninguna de las dos placas está ruteada — el cobre se perdió
+
+Descubierto el 2026-07-30 contando `(segment` en el historial de git. **Las dos placas estuvieron
+ruteadas y dejaron de estarlo.**
+
+| Commit | Placa A | Placa B |
+|---|---|---|
+| `d6cb49a` "Rutear placa_poder_cerebro y reposicionar footprints de placa_sensores" | **421 pistas** · 26 footprints | **30 pistas** · 21 footprints |
+| `456c74d` "Placas: todo a THT…" | **0** | **0** · 16 footprints |
+| Hoy | 0 | 0 |
+
+`456c74d` regeneró los `.kicad_pcb` por script para la conversión a THT y con eso borró las 451
+pistas y 5 footprints de la placa B. Su mensaje lista "planos de tierra y ruteo" como pendiente, así
+que la pérdida quedó disfrazada de trabajo por hacer. **Documentos posteriores —incluida la versión
+anterior de este archivo— siguieron afirmando "placa A colocada y ruteada". Era falso.**
+
+**El cobre es recuperable de git** (`git show d6cb49a:KiCad/IGNIS-1/placa_poder_cerebro/placa_poder_cerebro.kicad_pcb`),
+pero **no se puede revertir tal cual**: desde entonces los footprints pasaron de SMD a THT, se
+borraron C1 y C10, y se agregaron R30, C41 y U25. Sirve de referencia para rehacer el ruteo, no de
+restauración.
+
+**Lección para el proyecto:** al regenerar un `.kicad_pcb` por script, contar `(segment` antes y
+después. El ERC no lo ve, el DRC tampoco avisa, y `kicad-cli` reporta `unrouted=0` cuando falta la
+tabla de nets (§10).
 
 ### 7.1 🔴 Mover el DevKit 0.65 mm — placa A
 
@@ -372,6 +398,20 @@ duplicar un **entregable** es lo que mata una propuesta. Dos argumentos concreto
   tab**.
 - **Verificar SIEMPRE con diff de netlist antes/después**, no solo con ERC. Ese diff es lo único que
   detectó el bug anterior.
+- **⚠️ Al copiar un proyecto para crear otro, regenerar el UUID de la hoja raíz.** El `.kicad_pro`
+  guarda el UUID de la raíz en **dos** lugares (`schematic.top_level_sheets[0].uuid` y `sheets[0][0]`),
+  y tiene que coincidir con el `(uuid ...)` del `.kicad_sch` raíz **y** con el primer elemento de
+  todas las rutas de `(instances)` de las hojas hijas. Si no coincide, KiCad muestra al abrir *"An
+  error was found when loading the schematic that has been automatically fixed"*, reescribe las rutas
+  de instancia en memoria… **pero nunca reconcilia el `.kicad_pro` con el `.kicad_sch`, así que el
+  diálogo vuelve para siempre por más que guardes.**
+  Fue exactamente lo que pasó aquí: `placa_sensores`, `placa_poder_cerebro` y `placa_unificada`
+  salieron de la misma plantilla y **los tres declaraban el mismo UUID de raíz** `c028edc6…`, mientras
+  cada esquemático se identificaba con otro. La placa A hasta tenía listada `e43abde8`, una hoja de la
+  placa B. Corregido el 2026-07-30: cada proyecto usa ahora su propio UUID, consistente en los tres
+  lugares y distinto del otro.
+  Comprobación rápida: el UUID de `top_level_sheets` del `.kicad_pro` debe ser igual al `(uuid ...)`
+  de la raíz. **Ni el ERC ni el netlist ni `kicad-cli` detectan esta inconsistencia** — solo la GUI.
 - Los `lib_symbols` son **por archivo**: una hoja nueva necesita que se le copien los símbolos que
   usa desde otra hoja.
 - Una hoja jerárquica cuyas conexiones son **todas global labels no necesita pines jerárquicos** —
@@ -497,3 +537,23 @@ orden de importancia:
 **Corrección de un error propio de esa sesión, por si aparece en algún borrador:** se afirmó primero
 que las señales de piezo *no* cruzaban `J50`. Es falso — iban por `J50.5` y `J50.2` hasta GPIO35/36.
 El netlist lo desmintió antes de que el error llegara a ningún documento final.
+
+### 12.3 Tercera sesión — UUID de proyecto y hallazgo del ruteo perdido
+
+**Verificado lo que la sesión anterior dejó pendiente:** el firmware **compila** (29 % flash / 8 %
+RAM), el ERC de la placa B da 0 errores y 42 warnings como se reportó, y el ERC de la placa A quedó
+idéntico a la línea base — o sea la afirmación de "no toqué la placa A" se sostiene. Los 2
+`isolated_pin_label` nuevos de la placa B son `PZ1_V` y `PZ2_V`, las líneas de reserva dejadas a
+propósito. **F8 corrido en ambos PCB:** entraron `R30` (placa A) y `C41` + `U25` (placa B).
+
+**Arreglado el diálogo de "error automatically fixed"** que salía al abrir cualquiera de las dos
+placas: era el desajuste de UUID de raíz entre `.kicad_pro` y `.kicad_sch` descrito en §9. Netlists
+idénticos y ERC sin cambios tras la corrección.
+
+**Hallazgo mayor: las dos placas perdieron su ruteo en `456c74d` y nadie lo notó.** Ver §7.0. La
+tabla de estado de este documento decía "placa A colocada y ruteada" y era falso; corregido.
+
+**Método que funcionó, por si se repite el problema:** dejar que **KiCad haga su propia reparación**
+y luego leer el diff. Dos hipótesis previas —páginas faltantes en `sheet_instances`, y un modelo
+equivocado del UUID de raíz— resultaron **falsas**, y el diff de KiCad apuntó directo a la causa
+real. Más barato que seguir deduciendo desde el archivo.

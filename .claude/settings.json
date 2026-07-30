@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdftotext *)",
+      "Bash(pdfinfo *)",
+      "Bash(pdftoppm *)",
+      "Bash(pdfimages *)",
+      "Bash(pandoc *)",
+      "Bash(./build_pdf.sh *)",
+      "Bash(./md2pdf.sh *)",
+      "Bash(arduino-cli compile *)",
+      "Bash(arduino-cli board list)",
+      "Bash(arduino-cli lib list)",
+      "Bash(arduino-cli version)",
+      "Bash(kicad-cli sch erc *)",
+      "Bash(kicad-cli sch export *)",
+      "Bash(kicad-cli pcb drc *)",
+      "Bash(kicad-cli pcb export *)",
+      "Bash(kicad-cli fp export *)",
+      "Bash(kicad-cli sym export *)",
+      "Bash(journalctl *)",
+      "Bash(systemctl status *)",
+      "Bash(systemctl is-active *)",
+      "Bash(systemctl list-units *)",
+      "Bash(systemctl --user status *)",
+      "Bash(pacman -Q*)",
+      "Bash(pacman -Ss *)",
+      "Bash(pacman -Si *)",
+      "Bash(niri msg outputs)",
+      "Bash(niri msg windows)",
+      "Bash(niri msg workspaces)",
+      "Bash(niri msg focused-window)",
+      "Bash(niri msg focused-output)",
+      "Bash(/usr/bin/ls *)",
+      "Bash(/usr/bin/ls)"
+    ]
+  }
+}

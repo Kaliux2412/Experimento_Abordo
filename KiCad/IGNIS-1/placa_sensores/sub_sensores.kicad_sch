@@ -777,8 +777,7 @@
 			(symbol "C_0_1"
 				(polyline
 					(pts
-						(xy -2.032 0.762)
-						(xy 2.032 0.762)
+						(xy -2.032 0.762) (xy 2.032 0.762)
 					)
 					(stroke
 						(width 0.508)
@@ -790,8 +789,7 @@
 				)
 				(polyline
 					(pts
-						(xy -2.032 -0.762)
-						(xy 2.032 -0.762)
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
 					)
 					(stroke
 						(width 0.508)
@@ -945,8 +943,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.778 2.286)
-						(xy -0.762 2.286)
+						(xy -1.778 2.286) (xy -0.762 2.286)
 					)
 					(stroke
 						(width 0)
@@ -958,8 +955,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 2.794)
-						(xy -1.27 1.778)
+						(xy -1.27 2.794) (xy -1.27 1.778)
 					)
 					(stroke
 						(width 0)
@@ -2299,8 +2295,7 @@
 			(symbol "+3V3_0_1"
 				(polyline
 					(pts
-						(xy -0.762 1.27)
-						(xy 0 2.54)
+						(xy -0.762 1.27) (xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -2312,8 +2307,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54)
-						(xy 0.762 1.27)
+						(xy 0 2.54) (xy 0.762 1.27)
 					)
 					(stroke
 						(width 0)
@@ -2325,8 +2319,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0)
-						(xy 0 2.54)
+						(xy 0 0) (xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -2441,8 +2434,7 @@
 			(symbol "+5V_0_1"
 				(polyline
 					(pts
-						(xy -0.762 1.27)
-						(xy 0 2.54)
+						(xy -0.762 1.27) (xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -2454,8 +2446,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54)
-						(xy 0.762 1.27)
+						(xy 0 2.54) (xy 0.762 1.27)
 					)
 					(stroke
 						(width 0)
@@ -2467,8 +2458,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0)
-						(xy 0 2.54)
+						(xy 0 0) (xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -2583,12 +2573,7 @@
 			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy 0 0)
-						(xy 0 -1.27)
-						(xy 1.27 -1.27)
-						(xy 0 -2.54)
-						(xy -1.27 -1.27)
-						(xy 0 -1.27)
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -2723,12 +2708,7 @@
 			(symbol "PWR_FLAG_0_1"
 				(polyline
 					(pts
-						(xy 0 0)
-						(xy 0 1.27)
-						(xy -1.016 1.905)
-						(xy 0 2.54)
-						(xy 1.016 1.905)
-						(xy 0 1.27)
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
 					)
 					(stroke
 						(width 0)
@@ -2765,8 +2745,20 @@
 		(uuid "ffe74622-d0f4-4ba9-988e-9a06965c1809")
 	)
 	(no_connect
+		(at 142.23 115.57)
+		(uuid "1ae8232c-2327-4baa-854a-d0fa1d5cceaa")
+	)
+	(no_connect
+		(at 142.23 113.03)
+		(uuid "36e8a376-d67f-4d4a-be4d-9ce3c4dab857")
+	)
+	(no_connect
 		(at 62.23 115.57)
 		(uuid "70cfbdca-3879-4e74-a3dd-fe1e1264d3cf")
+	)
+	(no_connect
+		(at 142.23 120.65)
+		(uuid "c9d00001-4e5f-4061-b2c3-d4e5f6071829")
 	)
 	(no_connect
 		(at 62.23 113.03)
@@ -2774,8 +2766,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 59.69)
-			(xy 68.58 59.69)
+			(xy 67.31 59.69) (xy 68.58 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2785,8 +2776,7 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 158.75)
-			(xy 58.42 147.32)
+			(xy 58.42 158.75) (xy 58.42 147.32)
 		)
 		(stroke
 			(width 0)
@@ -2796,8 +2786,17 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 140.97)
-			(xy 63.5 158.75)
+			(xy 142.23 105.41) (xy 118.1 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20cb26cc-f54e-45fd-98e8-27cf5b4e9851")
+	)
+	(wire
+		(pts
+			(xy 63.5 140.97) (xy 63.5 158.75)
 		)
 		(stroke
 			(width 0)
@@ -2807,8 +2806,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 118.11)
-			(xy 62.23 118.11)
+			(xy 38.1 118.11) (xy 62.23 118.11)
 		)
 		(stroke
 			(width 0)
@@ -2818,8 +2816,27 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 105.41)
-			(xy 38.1 105.41)
+			(xy 142.23 102.87) (xy 126.99 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4da8c0d1-214c-4e5a-aff4-b63528f32dd2")
+	)
+	(wire
+		(pts
+			(xy 142.23 110.49) (xy 132.07 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "596b18a6-2132-48c2-bd47-534fd5347dbd")
+	)
+	(wire
+		(pts
+			(xy 62.23 105.41) (xy 38.1 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2829,8 +2846,7 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 49.53)
-			(xy 208.28 45.72)
+			(xy 208.28 49.53) (xy 208.28 45.72)
 		)
 		(stroke
 			(width 0)
@@ -2840,8 +2856,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 48.26)
-			(xy 204.47 49.53)
+			(xy 204.47 48.26) (xy 204.47 49.53)
 		)
 		(stroke
 			(width 0)
@@ -2851,8 +2866,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 138.43)
-			(xy 60.96 158.75)
+			(xy 60.96 138.43) (xy 60.96 158.75)
 		)
 		(stroke
 			(width 0)
@@ -2862,8 +2876,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 107.95)
-			(xy 52.07 107.95)
+			(xy 62.23 107.95) (xy 52.07 107.95)
 		)
 		(stroke
 			(width 0)
@@ -2873,8 +2886,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 110.49)
-			(xy 52.07 110.49)
+			(xy 62.23 110.49) (xy 52.07 110.49)
 		)
 		(stroke
 			(width 0)
@@ -2884,8 +2896,7 @@
 	)
 	(wire
 		(pts
-			(xy 204.47 49.53)
-			(xy 208.28 49.53)
+			(xy 204.47 49.53) (xy 208.28 49.53)
 		)
 		(stroke
 			(width 0)
@@ -2895,8 +2906,27 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 59.69)
-			(xy 33.02 59.69)
+			(xy 142.23 107.95) (xy 132.07 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6f66603-d131-4936-993c-20a5b37bfca2")
+	)
+	(wire
+		(pts
+			(xy 118.1 118.11) (xy 142.23 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbb5c5a2-d5d9-49b1-823b-2af5836c8343")
+	)
+	(wire
+		(pts
+			(xy 27.94 59.69) (xy 33.02 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2906,8 +2936,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 102.87)
-			(xy 46.99 102.87)
+			(xy 62.23 102.87) (xy 46.99 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2917,8 +2946,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 144.78)
-			(xy 66.04 144.78)
+			(xy 71.12 144.78) (xy 66.04 144.78)
 		)
 		(stroke
 			(width 0)
@@ -2928,8 +2956,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 59.69)
-			(xy 55.88 59.69)
+			(xy 59.69 59.69) (xy 55.88 59.69)
 		)
 		(stroke
 			(width 0)
@@ -2939,8 +2966,7 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 144.78)
-			(xy 66.04 158.75)
+			(xy 66.04 144.78) (xy 66.04 158.75)
 		)
 		(stroke
 			(width 0)
@@ -2950,8 +2976,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 120.65)
-			(xy 52.07 120.65)
+			(xy 62.23 120.65) (xy 52.07 120.65)
 		)
 		(stroke
 			(width 0)
@@ -3018,6 +3043,30 @@
 		(uuid "1d7fa7cc-9ebf-48e5-8488-4d3be29f1926")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 45.5167 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "SDA"
+		(shape input)
+		(at 132.07 110.49 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "479f7e73-ba4e-4c01-a5ae-3dea408a8bcd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.5167 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3146,6 +3195,30 @@
 			)
 		)
 	)
+	(global_label "SCL"
+		(shape input)
+		(at 132.07 107.95 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b256d1b0-43b9-466a-b8af-ea0047e9b86a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 125.5772 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "GPS_RX"
 		(shape input)
 		(at 60.96 138.43 0)
@@ -3190,6 +3263,388 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 204.47 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "08fd103a-5ff5-4ecf-8ff1-0d3d7189fdc4")
+		(property "Reference" "#PWR_S20_E01"
+			(at 204.47 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 204.47 56.896 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 204.47 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 204.47 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4f9531d0-e7e6-4df9-9dd3-4fc13ad9dc29")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S20_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 118.1 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "14ac021c-cbe6-4ca7-90f5-0ee793bd7b76")
+		(property "Reference" "#PWR_S23_E01"
+			(at 118.1 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 118.1 109.982 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 118.1 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 118.1 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 118.1 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bc09b0a5-d7ae-4853-b9f5-22f28cf2bd21")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S23_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 118.1 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ba9f5d2-c778-402d-8c19-310bf0f9e89c")
+		(property "Reference" "#PWR_S24_E01"
+			(at 118.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 118.1 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 118.1 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 118.1 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 118.1 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f98afba7-a90d-455a-b392-a09122131c12")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S24_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 204.47 64.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "22be522c-ca92-44c7-9b85-f4992b37e364")
+		(property "Reference" "C41"
+			(at 199.898 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100uF/16V elec"
+			(at 210.312 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+			(at 204.47 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 204.47 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 204.47 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "649beede-da70-4793-a389-cf79e7d4ca6a")
+		)
+		(pin "2"
+			(uuid "a01b24ef-41a2-4bc5-b0a1-c7a64ae73349")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "C41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 204.47 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "27b5d889-e364-4e93-9995-72aeb01bfdd3")
+		(property "Reference" "#PWR_S21_E01"
+			(at 204.47 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 204.47 72.644 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 204.47 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 204.47 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c36abcd-86a0-4390-86fd-4a5a592a6aec")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S21_E01")
+					(unit 1)
+				)
 			)
 		)
 	)
@@ -3283,7 +3738,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
 					(reference "U21")
 					(unit 1)
 				)
@@ -3368,7 +3823,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
 					(reference "U24")
 					(unit 1)
 				)
@@ -3444,7 +3899,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
 					(reference "#PWR_S3_E01")
 					(unit 1)
 				)
@@ -3520,1205 +3975,12 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
 					(reference "#PWR_S4_E01")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 204.47 48.26 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70cc618a-b7b0-47d5-a1e7-96dc1e93074b")
-		(property "Reference" "#FLGB_3V3_E01"
-			(at 204.47 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 204.47 57.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 204.47 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 204.47 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 204.47 48.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "62d0ac05-8b7e-4db2-abdb-18e562808f5f")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#FLGB_3V3_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 55.88 59.69 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7380cb5d-48bc-4b1e-ac26-5164955cb50a")
-		(property "Reference" "#PWR_S11_E01"
-			(at 55.88 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 55.88 55.372 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 55.88 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 55.88 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 55.88 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f666174f-f25a-46c0-828f-e1720e652b15")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S11_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 63.5 59.69 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "8582b4a6-4fbd-404a-b8f6-fe78dd7a8771")
-		(property "Reference" "R21"
-			(at 63.5 56.896 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 63.5 62.738 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 63.5 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 63.5 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 63.5 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "51eec613-cd59-43e6-b8f3-6cc6890b564c")
-		)
-		(pin "2"
-			(uuid "8a56469d-067b-4cf5-85e1-b66be73979ac")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "R21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 27.94 59.69 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8abd31a1-570d-4bd8-a0ea-0eab5d799712")
-		(property "Reference" "#PWR_S10_E01"
-			(at 27.94 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 27.94 55.118 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 27.94 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 27.94 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 27.94 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e9fe9f19-be04-4760-8c71-a2db9f7de1d6")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S10_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 57.15 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a75f3155-3a79-45d7-8ef8-f83109251340")
-		(property "Reference" "#PWR_S1_E01"
-			(at 57.15 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 57.15 69.596 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 57.15 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 57.15 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 57.15 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f2b872ef-1481-4b50-b575-2313c4f91b0f")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S1_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 38.1 118.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b328d254-3d18-46f9-802e-9aba2da50847")
-		(property "Reference" "#PWR_S5_E01"
-			(at 38.1 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 38.1 122.682 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 38.1 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 38.1 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 38.1 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25344209-9e4f-4660-8c8f-d7877ee6a044")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S5_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 57.15 78.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d4c03918-0770-4ae5-84c4-6d2f7b234508")
-		(property "Reference" "#PWR_S2_E01"
-			(at 57.15 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 57.15 83.312 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 57.15 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 57.15 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 57.15 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0d238061-1299-4aa6-b50e-12004d832a70")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S2_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 208.28 45.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d9974c0a-d4e7-4aec-b4d9-b9419d4667b6")
-		(property "Reference" "#PWRF_3V3_E01"
-			(at 208.28 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 208.28 41.148 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 208.28 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 208.28 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 208.28 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "da07a584-cb3a-4c4c-a0a6-abf6ddf1d347")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWRF_3V3_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "IGNIS1:BME280_Module")
-		(at 64.77 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dbd666d1-7d37-4f80-89cc-2e7c8f5e0b95")
-		(property "Reference" "U20"
-			(at 64.516 69.342 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BME280"
-			(at 65.024 82.804 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "IGNIS1:BME280_module"
-			(at 64.77 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 64.77 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "BME280 breakout (T/H/P) 4-pin header VIN/GND/SCL/SDA, I2C 3.3V"
-			(at 64.77 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "24bf530b-ebd9-475d-a4ed-527aa0419aa6")
-		)
-		(pin "2"
-			(uuid "d60f2d3d-6681-4c57-b342-9a2fb69e5005")
-		)
-		(pin "3"
-			(uuid "de1643fa-b716-48ef-81ce-82de76b73475")
-		)
-		(pin "4"
-			(uuid "dc061c2a-57e1-4ed7-983e-e9008f282c42")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "U20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 36.83 59.69 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "e16f1161-ea8f-4f3c-9cc4-e4f143ac5681")
-		(property "Reference" "R20"
-			(at 36.83 56.642 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 36.83 62.484 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
-			(at 36.83 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 36.83 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 36.83 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a8e641dd-11e4-494d-a18c-3f53eb0518db")
-		)
-		(pin "2"
-			(uuid "31b7658a-b2aa-45cd-8520-383ba363c1b9")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 71.12 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f3dfbf6e-c941-4a1e-89e9-6b2f709ca49e")
-		(property "Reference" "#PWR_S9_E01"
-			(at 71.12 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 148.844 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 71.12 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "810adf4d-d71f-4453-8231-bde11d01abfe")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S9_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 204.47 64.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "22be522c-ca92-44c7-9b85-f4992b37e364")
-		(property "Reference" "C41"
-			(at 199.898 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100uF/16V elec"
-			(at 210.312 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 204.47 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 204.47 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 204.47 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "649beede-da70-4793-a389-cf79e7d4ca6a")
-		)
-		(pin "2"
-			(uuid "a01b24ef-41a2-4bc5-b0a1-c7a64ae73349")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "C41")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 204.47 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "08fd103a-5ff5-4ecf-8ff1-0d3d7189fdc4")
-		(property "Reference" "#PWR_S20_E01"
-			(at 204.47 52.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 204.47 56.896 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 204.47 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 204.47 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 204.47 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4f9531d0-e7e6-4df9-9dd3-4fc13ad9dc29")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S20_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 204.47 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "27b5d889-e364-4e93-9995-72aeb01bfdd3")
-		(property "Reference" "#PWR_S21_E01"
-			(at 204.47 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 204.47 72.644 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 204.47 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 204.47 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 204.47 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8c36abcd-86a0-4390-86fd-4a5a592a6aec")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S21_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 142.23 115.57)
-		(uuid "1ae8232c-2327-4baa-854a-d0fa1d5cceaa")
-	)
-	(no_connect
-		(at 142.23 113.03)
-		(uuid "36e8a376-d67f-4d4a-be4d-9ce3c4dab857")
-	)
-	(wire
-		(pts
-			(xy 118.1 118.11)
-			(xy 142.23 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cbb5c5a2-d5d9-49b1-823b-2af5836c8343")
-	)
-	(wire
-		(pts
-			(xy 142.23 105.41)
-			(xy 118.1 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20cb26cc-f54e-45fd-98e8-27cf5b4e9851")
-	)
-	(wire
-		(pts
-			(xy 142.23 107.95)
-			(xy 132.07 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6f66603-d131-4936-993c-20a5b37bfca2")
-	)
-	(wire
-		(pts
-			(xy 142.23 110.49)
-			(xy 132.07 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "596b18a6-2132-48c2-bd47-534fd5347dbd")
-	)
-	(wire
-		(pts
-			(xy 142.23 102.87)
-			(xy 126.99 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4da8c0d1-214c-4e5a-aff4-b63528f32dd2")
-	)
-	(global_label "SDA"
-		(shape input)
-		(at 132.07 110.49 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "479f7e73-ba4e-4c01-a5ae-3dea408a8bcd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 125.5167 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "SCL"
-		(shape input)
-		(at 132.07 107.95 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b256d1b0-43b9-466a-b8af-ea0047e9b86a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 125.5772 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(no_connect
-		(at 142.23 120.65)
-		(uuid "c9d00001-4e5f-4061-b2c3-d4e5f6071829")
 	)
 	(symbol
 		(lib_id "IGNIS1:MPU6050")
@@ -4810,8 +4072,780 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
 					(reference "U25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 204.47 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "70cc618a-b7b0-47d5-a1e7-96dc1e93074b")
+		(property "Reference" "#FLGB_3V3_E01"
+			(at 204.47 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 204.47 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 204.47 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 204.47 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "62d0ac05-8b7e-4db2-abdb-18e562808f5f")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#FLGB_3V3_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 55.88 59.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7380cb5d-48bc-4b1e-ac26-5164955cb50a")
+		(property "Reference" "#PWR_S11_E01"
+			(at 55.88 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 55.88 55.372 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 55.88 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 55.88 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 55.88 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f666174f-f25a-46c0-828f-e1720e652b15")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S11_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 63.5 59.69 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "8582b4a6-4fbd-404a-b8f6-fe78dd7a8771")
+		(property "Reference" "R21"
+			(at 63.5 56.896 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 63.5 62.738 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 63.5 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 63.5 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "51eec613-cd59-43e6-b8f3-6cc6890b564c")
+		)
+		(pin "2"
+			(uuid "8a56469d-067b-4cf5-85e1-b66be73979ac")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 27.94 59.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8abd31a1-570d-4bd8-a0ea-0eab5d799712")
+		(property "Reference" "#PWR_S10_E01"
+			(at 27.94 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 27.94 55.118 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 27.94 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 27.94 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 27.94 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e9fe9f19-be04-4760-8c71-a2db9f7de1d6")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S10_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 57.15 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a75f3155-3a79-45d7-8ef8-f83109251340")
+		(property "Reference" "#PWR_S1_E01"
+			(at 57.15 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 57.15 69.596 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 57.15 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 57.15 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 57.15 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f2b872ef-1481-4b50-b575-2313c4f91b0f")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S1_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 38.1 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b328d254-3d18-46f9-802e-9aba2da50847")
+		(property "Reference" "#PWR_S5_E01"
+			(at 38.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 38.1 122.682 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 38.1 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 38.1 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "25344209-9e4f-4660-8c8f-d7877ee6a044")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S5_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 57.15 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d4c03918-0770-4ae5-84c4-6d2f7b234508")
+		(property "Reference" "#PWR_S2_E01"
+			(at 57.15 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 57.15 83.312 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 57.15 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 57.15 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 57.15 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0d238061-1299-4aa6-b50e-12004d832a70")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S2_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 208.28 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d9974c0a-d4e7-4aec-b4d9-b9419d4667b6")
+		(property "Reference" "#PWRF_3V3_E01"
+			(at 208.28 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 208.28 41.148 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 208.28 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 208.28 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 208.28 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "da07a584-cb3a-4c4c-a0a6-abf6ddf1d347")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWRF_3V3_E01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "IGNIS1:BME280_Module")
+		(at 64.77 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dbd666d1-7d37-4f80-89cc-2e7c8f5e0b95")
+		(property "Reference" "U20"
+			(at 64.516 69.342 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BME280"
+			(at 65.024 82.804 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "IGNIS1:BME280_module"
+			(at 64.77 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 64.77 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "BME280 breakout (T/H/P) 4-pin header VIN/GND/SCL/SDA, I2C 3.3V"
+			(at 64.77 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "24bf530b-ebd9-475d-a4ed-527aa0419aa6")
+		)
+		(pin "2"
+			(uuid "d60f2d3d-6681-4c57-b342-9a2fb69e5005")
+		)
+		(pin "3"
+			(uuid "de1643fa-b716-48ef-81ce-82de76b73475")
+		)
+		(pin "4"
+			(uuid "dc061c2a-57e1-4ed7-983e-e9008f282c42")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "U20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 36.83 59.69 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "e16f1161-ea8f-4f3c-9cc4-e4f143ac5681")
+		(property "Reference" "R20"
+			(at 36.83 56.642 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 36.83 62.484 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 36.83 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 36.83 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 36.83 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a8e641dd-11e4-494d-a18c-3f53eb0518db")
+		)
+		(pin "2"
+			(uuid "31b7658a-b2aa-45cd-8520-383ba363c1b9")
+		)
+		(instances
+			(project "placa_sensores"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "R20")
 					(unit 1)
 				)
 			)
@@ -4886,7 +4920,7 @@
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
 					(reference "#PWR_S22_E01")
 					(unit 1)
 				)
@@ -4895,7 +4929,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 118.1 105.41 0)
+		(at 71.12 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4903,9 +4937,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "14ac021c-cbe6-4ca7-90f5-0ee793bd7b76")
-		(property "Reference" "#PWR_S23_E01"
-			(at 118.1 96.52 0)
+		(uuid "f3dfbf6e-c941-4a1e-89e9-6b2f709ca49e")
+		(property "Reference" "#PWR_S9_E01"
+			(at 71.12 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4916,7 +4950,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 118.1 109.982 0)
+			(at 71.12 148.844 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4926,7 +4960,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 118.1 105.41 0)
+			(at 71.12 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4937,7 +4971,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 118.1 105.41 0)
+			(at 71.12 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4948,7 +4982,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 118.1 105.41 0)
+			(at 71.12 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4958,88 +4992,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc09b0a5-d7ae-4853-b9f5-22f28cf2bd21")
+			(uuid "810adf4d-d71f-4453-8231-bde11d01abfe")
 		)
 		(instances
 			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S23_E01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 118.1 118.11 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1ba9f5d2-c778-402d-8c19-310bf0f9e89c")
-		(property "Reference" "#PWR_S24_E01"
-			(at 118.1 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 118.1 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 118.1 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 118.1 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 118.1 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f98afba7-a90d-455a-b392-a09122131c12")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/e43abde8-b5db-45a0-a848-b40ed708648a"
-					(reference "#PWR_S24_E01")
+				(path "/a598a34f-4021-490a-9a03-f9a3cf7accfa/e43abde8-b5db-45a0-a848-b40ed708648a"
+					(reference "#PWR_S9_E01")
 					(unit 1)
 				)
 			)
