@@ -5,7 +5,9 @@ author: "Equipo IGNITIA · CanSat IGNIS-1 · Misión de cohete ID 22"
 date: "29 de julio de 2026"
 ---
 
-# 1. Alcance y método
+# IGNIS-1 — Auditoría de cumplimiento contra el manual de estándares LASC
+
+## 1. Alcance y método
 
 Se revisaron las **96 cláusulas** del *Satellite Challenge Standards Manual* (SCSM) Ed. 7 Rev. 2
 contra el diseño vigente de IGNIS-1: experimento de caracterización dinámica del vuelo
@@ -31,7 +33,7 @@ la realidad). Las de firmware, contra el código fuente compilado.
 
 ---
 
-# 2. Resumen ejecutivo
+## 2. Resumen ejecutivo
 
 | Estado | Cantidad |
 |---|---|
@@ -53,9 +55,9 @@ la realidad). Las de firmware, contra el código fuente compilado.
 
 ---
 
-# 3. Incumplimientos corregidos en esta revisión
+## 3. Incumplimientos corregidos en esta revisión
 
-## 3.1. SAT 1.1.2 + GEN 4.1.2 — no se recolectaba humedad **[CORREGIDO]**
+### 3.1. SAT 1.1.2 + GEN 4.1.2 — no se recolectaba humedad **[CORREGIDO]**
 
 > **SAT 1.1.2.** *"The PocketQube or CanSat Mission shall at least collect air temperature,
 > humidity and pressure."*
@@ -83,7 +85,7 @@ larger and more complex mission"*. **El experimento de dinámica de vuelo es exp
 válido** como misión ampliada, y no existe ninguna cláusula que exija que la misión primaria no se
 parezca a la del cohete.
 
-## 3.2. ECS 9.1.6 + 9.1.7 — la lógica del pin RBF estaba invertida **[CORREGIDO]**
+### 3.2. ECS 9.1.6 + 9.1.7 — la lógica del pin RBF estaba invertida **[CORREGIDO]**
 
 > **ECS 9.1.6.** *"The RBF pin shall cut all power to the satellite once it is inserted into the
 > satellite."*
@@ -116,7 +118,7 @@ pull-up: 37 µA. **SW1 permanece en serie** como interruptor maestro, porque es 
 distinto (GEN 4.3.3 y SAF 3.3.6). Verificado: ERC 0 errores en ambas placas, netlist comprobado
 pin a pin.
 
-## 3.3. ECS 9.1.3 + GEN 4.3.1 — autonomía menor a 4 horas **[CORREGIDO EN DOCUMENTOS]**
+### 3.3. ECS 9.1.3 + GEN 4.3.1 — autonomía menor a 4 horas **[CORREGIDO EN DOCUMENTOS]**
 
 > **ECS 9.1.3.** *"satellite projects shall have at least 4 (four) hours of battery endurance."*
 > **GEN 4.3.1.** *"It should be possible for the systems to remain switched on for 4 (four)
@@ -140,9 +142,9 @@ entrar en el núcleo del sándwich.
 
 ---
 
-# 4. Incumplimientos abiertos
+## 4. Incumplimientos abiertos
 
-## 4.1. CAN 6.1.1 — la altura de 105 mm contra placas de 100 mm
+### 4.1. CAN 6.1.1 — la altura de 105 mm contra placas de 100 mm
 
 > **CAN 6.1.1 / Tabla 4.** Form factor **1C**: diámetro **66 mm**, altura **105 mm**,
 > masa mínima **200 g**, masa máxima **400 g**.
@@ -168,7 +170,7 @@ altura libre de componentes usan un radio útil de **31.5 mm** (66/2 menos 1.5 m
 componentes van con poco margen: el ESP32 DevKit con zócalo torneado necesita 18.5 mm y a 19 mm
 del eje solo hay 19.6 mm disponibles.
 
-## 4.2. CAN 6.1.2 — masa mínima de 200 g
+### 4.2. CAN 6.1.2 — masa mínima de 200 g
 
 > **CAN 6.1.2.** *"The mass of the CanSat must be between a minimum of 200 g and a maximum of
 > 400 g. CanSats that are lighter must take additional ballast with them to reach the 200 g
@@ -183,7 +185,7 @@ diseño: **quedan sin sentido todas las decisiones tomadas para ahorrar masa** �
 500 mAh (ya revertida) y la idea de adelgazar el PCB a 1.0 mm (que además dañaría el experimento,
 porque la rigidez de la placa es parte del instrumento).
 
-## 4.3. GEN 4.2.2 — prevención de fuga térmica del LiPo
+### 4.3. GEN 4.2.2 — prevención de fuga térmica del LiPo
 
 > **GEN 4.2.2.** *"Materials that can be toxic, flammable or potentially hazardous shall not be
 > used. The use of Li-Ion batteries is exempted from this constraint, **provided that there is
@@ -204,7 +206,7 @@ la zona de batería, además de: pines cortados al ras (≤1.5 mm) y limados; ba
 cincho a H5/H6, **nunca comprimida**; inspección visual antes de cada cierre del sándwich.
 Ya agregado al BOM y al documento de rediseño.
 
-## 4.4. SAF 3.3.6 — kill switch externo y fácilmente accesible
+### 4.4. SAF 3.3.6 — kill switch externo y fácilmente accesible
 
 > **SAF 3.3.6.** *"The satellite shall have an **external and easily accessible** manual hardware
 > kill switch that **isolates battery power** from the rest of the satellite payload system."*
@@ -220,7 +222,7 @@ dos, que es lo correcto.
 **Acción.** La estructura debe exponer SW1 con un hueco o un actuador accesible desde fuera del
 cilindro, sin violar CAN 6.1.4 (nada puede sobresalir del diámetro). Coordinar con estructura.
 
-## 4.5. STR 8.2.4 — el plomo está prohibido explícitamente
+### 4.5. STR 8.2.4 — el plomo está prohibido explícitamente
 
 > **STR 8.2.4.** *"Environmentally hazardous materials shall not be used in the satellite project.
 > This includes **lead**, mercury, uranium, and any other radioactive materials."*
@@ -233,7 +235,7 @@ Agregado al BOM (~250 MXN). Consideración práctica: la sin plomo funde ~20 °C
 peor, así que conviene practicar en una placa de prueba antes del artículo de vuelo, y **no
 mezclar** las dos aleaciones en la misma junta.
 
-## 4.6. CAN 6.1.3 + CAN 6.1.4 + GEN 4.3.4 — ubicación de antenas
+### 4.6. CAN 6.1.3 + CAN 6.1.4 + GEN 4.3.4 — ubicación de antenas
 
 > **CAN 6.1.3.** *"Radio antennas and GPS antennas can be mounted externally on the top or bottom
 > of the can, depending on the design, **but not on the sides**."*
@@ -252,9 +254,9 @@ tapada por la tapa metálica, si la tapa es metálica.
 
 ---
 
-# 5. Puntos de interpretación para el LRR
+## 5. Puntos de interpretación para el LRR
 
-## 5.1. ECS 9.1.6 — el alcance de "cut all power"
+### 5.1. ECS 9.1.6 — el alcance de "cut all power"
 
 Con EN en bajo, el TPS63020 queda en shutdown y **todo el riel de 3.3 V muere**. Pero la batería
 sigue conectada a la entrada del convertidor y al TP4056, con corriente de reposo de microamperes.
@@ -263,7 +265,7 @@ sigue conectada a la entrada del convertidor y al TP4056, con corriente de repos
 LRR exige desconexión física**, el plan B ya está identificado: un MOSFET de canal P en serie con
 la compuerta manejada por el pin RBF (dos componentes más, sin cambios de conector).
 
-## 5.2. SAF 3.3.7 — puntos expuestos con voltaje vivo
+### 5.2. SAF 3.3.7 — puntos expuestos con voltaje vivo
 
 > **SAF 3.3.7.** *"No exposed point or area of the satellite shall carry a live voltage at any
 > point during operation of the satellite payload."*
@@ -279,9 +281,9 @@ recubrir el header con termorretráctil o alojarlo en un rebaje de la estructura
 
 ---
 
-# 6. Datos por confirmar con terceros
+## 6. Datos por confirmar con terceros
 
-## 6.1. Frecuencia de radio — **bloquea compras, es lo más urgente**
+### 6.1. Frecuencia de radio — **bloquea compras, es lo más urgente**
 
 > **ECS 9.2.4.** *"All wireless communications should use U.S. or Brazilian legal frequencies."*
 > **ECS 9.2.5.** *"Each team shall coordinate frequency allocation with the LASC Organizers."*
@@ -299,7 +301,7 @@ inutilizar el par completo.** Del lado del firmware el cambio es de una línea (
 
 **Acción:** pedir la asignación de frecuencia a la organización **antes de pagar los radios**.
 
-## 6.2. Arquitectura de recuperación — dependiente o independiente
+### 6.2. Arquitectura de recuperación — dependiente o independiente
 
 > **REC 10.1.3.** Recuperación **dependiente**: el satélite permanece dentro de la bahía de carga
 > o del fuselaje **durante toda la operación de lanzamiento**.
@@ -318,7 +320,7 @@ Esta decisión afecta tres cosas a la vez y todavía no está tomada:
 3. **REC 10.1.6** exige que el satélite esté protegido contra el daño del evento de despliegue
    iniciado por la electrónica del cohete.
 
-## 6.3. Tasa de descenso esperada
+### 6.3. Tasa de descenso esperada
 
 > **REC 10.1.5.** *"The deployment event (…) shall occur at or lower than 1,500 meters above
 > ground level, with a target descent rate sufficient to permit data collection but not so high as
@@ -332,7 +334,7 @@ Impacto en los entregables: la ventana de análisis del descenso se reduce de ~1
 medir la frecuencia, pero la resolución del espectro empeora y hay que rehacer el cálculo del
 entregable antes de prometerlo. Confirmar la tasa real con el equipo de cohete.
 
-## 6.4. Acceso a la batería
+### 6.4. Acceso a la batería
 
 > **GEN 4.3.2.** *"The battery shall be easily accessible in case it has to be replaced/recharged."*
 
@@ -347,7 +349,7 @@ de perder la ventaja dinámica de tener la masa dominante sobre el eje y en el c
 
 ---
 
-# 7. Cláusulas verificadas como cumplidas
+## 7. Cláusulas verificadas como cumplidas
 
 | Cláusula | Requisito | Cómo se cumple |
 |---|---|---|
@@ -380,7 +382,7 @@ cumplimiento mínimo de todos los hitos.
 
 ---
 
-# 8. Plan de acción
+## 8. Plan de acción
 
 | # | Acción | Responsable | Bloquea |
 |---|---|---|---|
@@ -403,7 +405,7 @@ cumplimiento mínimo de todos los hitos.
 
 ---
 
-# 9. Documentos afectados
+## 9. Documentos afectados
 
 Las correcciones de la sección 3 ya están aplicadas en:
 
