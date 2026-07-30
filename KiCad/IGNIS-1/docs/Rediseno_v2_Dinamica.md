@@ -285,19 +285,17 @@ repuesto.
 a 500 Hz consume ~720 µs del presupuesto de 2000 µs por tick. A 100 kHz serían ~2.7 ms y no cabe. El
 firmware lo fija en `Wire.begin(I2C_SDA, I2C_SCL, 400000)`.
 
-> **⚠️ Compuerta NUEVA que abrió esta medición: confirmar que el módulo es BME280 y no BMP280.**
-> El módulo adquirido es el de **4 pines** (VIN, GND, SCL, SDA) — CSB y SDO vienen cableados de
-> fábrica en modo I²C, así que la dirección no es problema: el firmware ya prueba las dos
-> (`bme.begin(0x76) || bme.begin(0x77)`). El problema es otro: **ese formato es el que más se vende
-> etiquetado como BME280 siendo un BMP280**, que **no mide humedad**.
+> **✅ Compuerta que abrió esta medición y ya quedó cerrada: ¿BME280 o BMP280?**
+> El módulo adquirido es el de **4 pines** (VIN, GND, SCL, SDA), con serigrafía `BME/BMP280` y
+> `GY-BMEP`: la misma placa para las dos variantes, así que la etiqueta no distingue. CSB y SDO
+> vienen cableados de fábrica en modo I²C, y el firmware ya prueba las dos direcciones. El riesgo era
+> que **ese formato es el que más se vende etiquetado como BME280 siendo un BMP280**, que **no mide
+> humedad** — obligatoria por LASC SAT 1.1.2 — y que además haría fallar
+> `Adafruit_BME280::begin()`, llevándose **presión, temperatura y el altímetro completo**.
 >
-> La humedad es obligatoria por **LASC SAT 1.1.2**. Y peor: `Adafruit_BME280::begin()` valida el ID
-> del chip y devuelve `false` si no coincide, así que con un BMP280 se pierden **presión,
-> temperatura y el altímetro completo** — y con él la máquina de estados del vuelo.
->
-> **Verificación:** leer el registro **`0xD0`**. `0x60` = BME280 ✅ · `0x58` = BMP280 ❌ ·
-> `0x55`–`0x57` = muestra de ingeniería del BMP280. Equivalente rápido: cargar el firmware de vuelo
-> y leer el diagnóstico serie — `[BME280] OK` cierra la compuerta, `FALLO` la abre.
+> **Medido 2026-07-30: chip ID `0x60` en la dirección `0x76` → BME280 genuino.** (`0x58` habría sido
+> BMP280.) Sketch reutilizable en `Firmware/Test_BME280/`, que además sirve para verificar el bus
+> completo antes de soldar: con los dos MPU conectados debe listar `0x68`, `0x69` y `0x76`.
 
 **Al hacer F8 (*Update PCB from Schematic*):** marcar **"Replace footprints with those specified in
 the schematic"**, porque los footprints cambiaron de SMD a THT. Con "delete footprints with no

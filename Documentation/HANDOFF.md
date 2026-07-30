@@ -339,7 +339,7 @@ de U21/U25. La placa B es ahora una colocación ordinaria de 7 módulos y 3 comp
 | Primer modo de la placa **> 400 Hz** | Golpe seco a la placa montada + FFT del propio MPU | Si la placa resuena en la banda de interés, se mide el PCB en vez del cohete |
 | ~~Pull-ups del GY-521~~ | ✅ **CERRADA 2026-07-30** | Medido: 2.2 kΩ por línea, al riel interno de 3.3 V. `R20`/`R21` se quedan DNP. Ver §7.6 |
 | ~~Pull-ups del BME280~~ | ✅ **CERRADA 2026-07-30** | Medido: 10 kΩ por línea. Bus total 989 Ω / 3.34 mA — aceptable. Ver §7.6 |
-| **¿BME280 o BMP280?** | Leer registro `0xD0`: `0x60` = BME280, `0x58` = BMP280 | El módulo de 4 pines es el que más se vende mal etiquetado. **Un BMP280 tumba humedad, presión, temperatura y el altímetro.** Ver §7.6 |
+| ~~¿BME280 o BMP280?~~ | ✅ **CERRADA 2026-07-30** | Chip ID `0x60` en 0x76 → **BME280 genuino**. SAT 1.1.2 cubierto. Sketch: `Firmware/Test_BME280/` |
 | ~~Compilar el firmware~~ | ✅ **CERRADA 2026-07-30** | Compila: 29 % flash / 8 % RAM |
 
 ### 7.6 🟡 Pull-ups del I²C — medidos, con una compuerta abierta
@@ -368,17 +368,23 @@ garantiza `V_OL ≤ 0.4 V`, y a 3.34 mA el MPU6050 baja la línea a ~0.1 V reale
 0.99 V — casi 10× de margen. **`R20`/`R21` se quedan DNP**: poblarlas daría ~700 Ω y 4.7 mA, eso sí
 fuera de especificación.
 
-> ### ⚠️ Compuerta nueva: ¿BME280 o BMP280?
-> El módulo adquirido es el de **4 pines** (VIN, GND, SCL, SDA). La dirección no es problema —
-> el firmware prueba las dos (`bme.begin(0x76) || bme.begin(0x77)`)— pero **ese formato es el que
-> más se vende etiquetado como BME280 siendo un BMP280, que no mide humedad**.
+> ### ✅ ¿BME280 o BMP280? — VERIFICADO 2026-07-30, es genuino
+> El módulo adquirido es el de **4 pines** (VIN, GND, SCL, SDA) con serigrafía `BME/BMP280` y
+> `GY-BMEP` — o sea la placa que el fabricante usa para **las dos** variantes, así que la serigrafía
+> no distingue. Y ese formato es el que más se vende etiquetado como BME280 siendo un **BMP280, que
+> no mide humedad**.
 >
-> La humedad es obligatoria por **SAT 1.1.2**, y `Adafruit_BME280::begin()` valida el ID del chip:
-> con un BMP280 devuelve `false` y se pierden **presión, temperatura y el altímetro completo**, y con
-> él la máquina de estados del vuelo.
+> Importaba porque la humedad es obligatoria por **SAT 1.1.2**, y además `Adafruit_BME280::begin()`
+> valida el ID del chip: con un BMP280 devuelve `false` y se pierden también **presión, temperatura y
+> el altímetro**, y con él la máquina de estados del vuelo.
 >
-> **Verificación:** leer el registro **`0xD0`** → `0x60` = BME280 ✅ · `0x58` = BMP280 ❌.
-> Equivalente rápido: cargar el firmware y leer el diagnóstico serie (`[BME280] OK` / `FALLO`).
+> **Resultado medido: chip ID `0x60` en la dirección `0x76` → BME280 genuino.** (`0x58` habría sido
+> BMP280.) Responde en la primera dirección que prueba el firmware. **Compuerta cerrada.**
+>
+> Sketch reutilizable: **`Firmware/Test_BME280/`**. Barre el bus y decodifica el registro `0xD0` sin
+> usar la librería Adafruit, a propósito: un `begin()` que falla no distingue entre dirección mala,
+> cableado malo y chip equivocado. Sirve también como **verificación del bus completo antes de
+> soldar**: con los dos MPU conectados debe listar `0x68`, `0x69` y `0x76`.
 
 ### 7.5 🟡 Pendientes no técnicos
 
