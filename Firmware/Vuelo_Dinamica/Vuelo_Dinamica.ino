@@ -97,14 +97,27 @@
 #define GPS_RX 16
 #define GPS_TX 17
 // Cosecha piezoelectrica: dos canales con masas punta distintas (f0 ~80 y
-// ~200 Hz) para medir la distribucion espectral de la energia cosechable, no
+// ~200 Hz) para medir la distribucion espectral de la energia almacenada, no
 // solo el total. Cada canal: piezo -> puente Schottky -> C_MED -> divisor 1M/1M.
 // GPIO35 y GPIO36 son ADC1, input-only y sin pull-up interno: entradas
 // analogicas limpias. GPIO35 heredo la pista que dejo MPU2_INT al salir del bus.
 #define PZ1_ADC 35
 #define PZ2_ADC 36
 static const float PZ_DIV    = 2.0f;      // divisor 1M/1M -> V_cap = 2 x V_adc
-static const float PZ_C_MED  = 220e-6f;   // faradios; E = 1/2 C V^2
+// C_MED y TAU_EF son valores MEDIDOS, no nominales, y hay que actualizarlos aqui
+// despues de calibrar cada placa. Por que importa:
+//  - El electrolitico es +-20% y su error entra directo y completo en E_alm, o
+//    sea pesa mas que cualquier perdida del circuito. Medir con LCR o por
+//    descarga contra una resistencia conocida.
+//  - TAU_EF es la fuga REAL del nodo, que tiene dos caminos en paralelo: el
+//    divisor (2M x 220u = 484 s, 2 uA a 4 V) y la fuga propia del electrolitico,
+//    del mismo orden o mayor a esa tension. Por eso 484 s es solo el limite
+//    superior y no se puede calcular en papel: se mide cargando el cap a ~4 V y
+//    registrando el decaimiento 10 min con este mismo firmware.
+// Ambos van a la cabecera del CSV para que el analisis en tierra sea
+// autocontenido. Valores abajo = nominales, PENDIENTES de calibracion.
+static const float PZ_C_MED  = 220e-6f;   // faradios (medido por unidad)
+static const float PZ_TAU_EF = 484.0f;    // segundos (medido; 484 = cota superior)
 #define MS_PIEZO 50                       // 20 Hz: el voltaje del cap sube lento
 
 // Direcciones I2C
@@ -188,9 +201,18 @@ static volatile float    altAGL = 0, vvBaro = 0, presHPa = 0, tempC = 0;
 // admite "stored on-board or transmitted by radio".
 static volatile float    humRel = 0;
 // Voltaje en el capacitor de medicion de cada canal piezo, ya corregido por el
-// divisor. La energia se calcula en tierra: E = 1/2 C V^2. El divisor drena el
-// cap con tau = R_serie x C = 2M x 220u = 484 s, asi que el analisis corrige la
-// fuga con R y C conocidos; el error va en direccion conservadora.
+// divisor. La energia se calcula en tierra:
+//
+//   E_alm = 1/2 C_med V^2   -> energia electrica neta ALMACENADA en el cap.
+//
+// No es "energia cosechada": entre la ceramica y el cap se pierde en los diodos
+// del puente, en la impedancia interna del piezo, en el divisor y en las fugas,
+// asi que E_alm <= E_gen <= E_mec y solo E_alm se mide. La energia que ENTRO al
+// cap se reconstruye en tierra integrando tambien la fuga:
+//
+//   E_in(t) = integral de  V ( C_med dV/dt + V/R_ef ) dt,  R_ef = TAU_EF/C_MED
+//
+// El error residual va en direccion conservadora (subestima).
 static volatile float    pz1V = 0, pz2V = 0;
 static volatile float    gPico = 0;      // |a| maximo desde el ultimo paquete
 static volatile float    vibRms = 0;     // RMS de alta frecuencia de |a|
@@ -616,8 +638,9 @@ void setup() {
                   calibrado ? 1 : 0, axOff, ayOff, azOff, gxOff, gyOff, gzOff);
       fCsv.printf("# mpu1=%d mpu2=%d bme=%d reg=32B bloque=%dreg magic=IGN1 alt=AGL\n",
                   okMPU1, okMPU2, okBME, REG_POR_BLOQUE);
-      fCsv.printf("# piezo: C_med=%.0fuF divisor=%.1fx  E=0.5*C*V^2  tau_fuga=484s\n",
-                  PZ_C_MED * 1e6f, PZ_DIV);
+      fCsv.printf("# piezo: C_med=%.1fuF divisor=%.1fx tau_ef=%.0fs (ambos MEDIDOS)"
+                  "  E_alm=0.5*C_med*V^2 = energia almacenada en el cap (cota inf de E_gen)\n",
+                  PZ_C_MED * 1e6f, PZ_DIV, PZ_TAU_EF);
       fCsv.println("t_ms,estado,alt_m,vv_ms,P_hPa,T_C,HR_pct,gmax_g,vib_g,pz1_V,pz2_V,lat,lon,sats,gps_alt_m,perdidas,saturadas");
     }
   }
@@ -660,7 +683,10 @@ void loop() {
 
   // fs es lo que logra el ESP32; fInt es lo que produce el MPU con su propio
   // reloj. Si difieren mucho, el cuello de botella es el I2C o la tarea.
-  Serial.printf("[%s] fs=%.0f int1=%.0f Hz | buf=%u/%d | perdidas=%lu sat=%lu | alt=%.1f vv=%.1f vib=%.3f | pz=%.2f/%.2f V (%.2f/%.2f mJ) | bloques=%lu\n",
+  // Los mJ del piezo son E_alm (energia almacenada en el cap ahora mismo), no la
+  // cosechada ni la acumulada: sirven para ver el shake test en vivo. El numero
+  // bueno sale del analisis en tierra, que ademas integra la fuga.
+  Serial.printf("[%s] fs=%.0f int1=%.0f Hz | buf=%u/%d | perdidas=%lu sat=%lu | alt=%.1f vv=%.1f vib=%.3f | pz=%.2f/%.2f V (E_alm %.2f/%.2f mJ) | bloques=%lu\n",
                 NOMBRE_ESTADO[estado], fs, fInt,
                 (unsigned)(BUF_BYTES - xStreamBufferSpacesAvailable(sb)), BUF_BYTES,
                 (unsigned long)nPerdidas, (unsigned long)nSaturadas,

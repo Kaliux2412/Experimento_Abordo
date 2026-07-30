@@ -59,15 +59,60 @@ separación **11 mm**, componentes en las caras **externas**.
 
 > ⚠️ **Verificar contra la norma (2026-07-29):** CAN 6.1.1 Tabla 4 define el form factor 1C como
 > **Ø 66 mm × 105 mm de alto**, y eso es la **envolvente externa** del CanSat, no el diámetro
-> interior del tubo. Los cálculos de altura libre de componentes usan un radio útil de **31.5 mm**
-> (66/2 menos 1.5 mm de pared). **Si la pared del tubo es más gruesa que 1.5 mm hay que recalcular
-> las alturas**, porque varios componentes van con poco margen (el DevKit con zócalo torneado
-> necesita 18.5 mm y a 19 mm del eje solo hay 19.6 mm).
+> interior del tubo. Los cálculos de altura libre usan un radio útil de **31.5 mm** (66/2 menos
+> 1.5 mm de pared). **Si la pared del tubo es más gruesa que 1.5 mm hay que recalcular las
+> alturas** con la fórmula de abajo: varios componentes van con poco margen.
 
 `W = 2·√((D/2 − margen)² − (d/2)²) = 2·√(32² − 5.5²) = 63 mm` → 58 mm deja 5 mm de holgura.
 
-Perfil de altura libre en la cara externa (v1, sección 2, sigue vigente): **altos al centro,
-SMD en los últimos 4 mm de cada borde.**
+### 2.0 Perfil de altura libre — **CORREGIDO 2026-07-30**
+
+> **Las tablas anteriores estaban mal, las dos, y en dirección insegura.**
+> `Split_2_Placas.md` §2 (v1) usó radio 33 mm, o sea el tubo **sin descontar la pared**. Este
+> documento, al citarla, midió además desde la **cara interna** y **omitió los 1.6 mm de espesor del
+> FR4**. Los dos errores se acumulan hasta **3.4 mm** en el borde. Ninguna de las dos tablas debe
+> volver a usarse.
+
+Los componentes se montan sobre la **cara externa**, que está a `d/2 + t = 5.5 + 1.6 = ` **7.1 mm**
+del eje del tubo. La altura libre en un punto a `x` mm de la línea central de ancho es:
+
+```
+h(x) = √(R_util² − x²) − (d/2 + t)     con R_util = 31.5 y d/2 + t = 7.1
+```
+
+| x desde la línea central (mm) | 0 | 5 | 10 | 15 | 20 | 25 | 29 |
+|---|---|---|---|---|---|---|---|
+| **Altura libre real (mm)** | **24.4** | **24.0** | **22.8** | **20.6** | **17.2** | **12.1** | **5.2** |
+| ~~v1, no usar~~ | 25.9 | 25.5 | 24.3 | 22.3 | 19.1 | 14.4 | 8.6 |
+| Error (optimista por) | 1.5 | 1.5 | 1.5 | 1.7 | 1.9 | 2.3 | 3.4 |
+
+**Altos al centro, bajos al borde. En los últimos 4 mm de cada borde no cabe nada de más de 5 mm.**
+
+| Componente | Alto | Offset máximo admisible |
+|---|---|---|
+| ESP32 DevKit + zócalo torneado | 18.5 mm | **±18.3 mm** |
+| Electrolítico radial D6.3 acostado / de pie | 11 mm | ±26.0 mm |
+| GPS / TP4056 / LoRa / microSD | 4–6 mm | ±29 (todo el ancho) |
+| Disco piezo Ø20 acostado (§2.3.3 del doc del experimento) | 22 mm de banda | ±9.9 mm |
+
+### 2.0.1 ⚠️ El DevKit no cabe donde está — mover 0.65 mm
+
+Con el perfil corregido, la colocación **actual** de `placa_poder_cerebro.kicad_pcb` **no pasa**:
+
+- `U10` está centrado en **x local 22.70**, no en la línea central (29). Con sus 25.4 mm de ancho
+  abarca offsets **−19.0 … +6.4 mm**.
+- En el borde crítico, a **19.0 mm**, la altura libre real es **18.02 mm**. El DevKit con zócalo
+  torneado necesita **18.5 mm** → **falta 0.48 mm**.
+
+**Corrección:** el offset máximo admisible para 18.5 mm de alto es **18.35 mm**, así que basta
+**mover `U10` 0.65 mm hacia el centro** (x local 22.70 → **23.35**). Se recomienda mover **2 mm**
+(→ 24.70) para dejar margen, si `U30`/`U31` (ambos en x local 47.5) lo permiten sin traslape.
+
+Centrarlo del todo en x = 29 daría 21.7 mm de holgura, pero lo empuja contra `U30`/`U31`.
+
+**Esto invalida la línea "colocación de la placa A validada geométricamente" de los documentos
+previos**: la validación se hizo contra el perfil equivocado. Hay que repetirla con la tabla de
+arriba. El resto de los componentes de la placa A sí pasa con el perfil corregido.
 
 ### 2.1 Apoyos — 6 × M2.5 (cambio principal)
 

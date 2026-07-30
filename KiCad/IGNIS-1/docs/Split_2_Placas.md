@@ -70,9 +70,16 @@ espacio para componentes a la vez.
 
 ### Perfil de altura disponible (cara externa)
 
+> # ⛔ TABLA ERRÓNEA — NO USAR (marcado 2026-07-30)
+> Se calculó con radio **33 mm**, o sea el tubo **sin descontar la pared de 1.5 mm**. Es optimista
+> entre 1.5 y 3.4 mm, en dirección insegura. La tabla correcta está en
+> **`Rediseno_v2_Dinamica.md` §2.0**. Se deja aquí solo para rastrear qué colocaciones se
+> validaron contra el número malo.
+
 ```
 x del centro:   0     5    10    15    20    25    29  mm
-alto libre:   25.9  25.5  24.3  22.3  19.1  14.4   8.6 mm
+alto libre:   25.9  25.5  24.3  22.3  19.1  14.4   8.6 mm   <-- ERRÓNEO
+correcto:     24.4  24.0  22.8  20.6  17.2  12.1   5.2 mm
 ```
 
 **Los componentes altos van al centro, los bajos al borde.** En los últimos 4 mm de cada borde,
