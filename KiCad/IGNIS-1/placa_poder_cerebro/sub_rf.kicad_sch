@@ -2820,7 +2820,7 @@
 				)
 			)
 		)
-		(property "Value" "100uF"
+		(property "Value" "100uF/16V elec"
 			(at 149.606 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2830,7 +2830,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 			(at 143.51 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -3560,7 +3560,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 179.07 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -4338,7 +4338,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 125.73 148.59 0)
 			(hide yes)
 			(show_name no)

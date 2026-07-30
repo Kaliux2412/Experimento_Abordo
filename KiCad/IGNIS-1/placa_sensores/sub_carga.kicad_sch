@@ -1152,7 +1152,7 @@
 			)
 		)
 	)
-	(global_label "VRBF"
+	(global_label "GND"
 		(shape input)
 		(at 105.41 78.74 180)
 		(fields_autoplaced yes)
@@ -1340,7 +1340,7 @@
 			)
 		)
 	)
-	(global_label "VBAT_P"
+	(global_label "EN_RBF"
 		(shape input)
 		(at 105.41 76.2 180)
 		(fields_autoplaced yes)
@@ -1364,7 +1364,7 @@
 			)
 		)
 	)
-	(global_label "VRBF"
+	(global_label "VBAT_P"
 		(shape input)
 		(at 127 77.47 180)
 		(fields_autoplaced yes)
@@ -1401,29 +1401,6 @@
 		(uuid "e02b2544-534e-4aff-9124-98eb06560ff6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 121.92 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "VRBF"
-		(shape input)
-		(at 99.06 60.96 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f4ea9800-499e-4674-a0ad-e49f5a87b7e7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 99.06 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1659,82 +1636,6 @@
 			(project "placa_sensores"
 				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
 					(reference "#FLG01_A01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 99.06 60.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "461bb086-d0d5-43dd-b475-29b56c16ac04")
-		(property "Reference" "#FLG02_A01"
-			(at 99.06 64.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 99.06 57.16 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 99.06 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "057872e9-4099-46e8-a213-55e622d09d61")
-		)
-		(instances
-			(project "placa_sensores"
-				(path "/c028edc6-cd64-4f77-b099-9574a6409b26/14655397-9f4f-46e2-9375-6a6ec8cbadec"
-					(reference "#FLG02_A01")
 					(unit 1)
 				)
 			)

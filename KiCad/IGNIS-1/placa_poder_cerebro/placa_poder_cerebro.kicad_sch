@@ -580,7 +580,7 @@
 		(stroke (width 0) (type default))
 		(uuid "ee3e6dfd-3b2e-46b3-83f9-4c180d911a64")
 	)
-	(global_label "MQ_AOUT"
+	(global_label "MPU2_INT"
 		(shape bidirectional)
 		(at 47.30 120.00 180)
 		(fields_autoplaced yes)
@@ -602,7 +602,7 @@
 		(stroke (width 0) (type default))
 		(uuid "7a7b23a5-2fe1-4f27-89af-2f6c27b485c2")
 	)
-	(global_label "GND"
+	(global_label "EN_RBF"
 		(shape bidirectional)
 		(at 47.30 122.54 180)
 		(fields_autoplaced yes)

@@ -3,6 +3,27 @@
 **Fecha:** 2026-07-20
 **Estado:** esquemas cerrados y validados (ERC 0 / DRC 0). Falta poblar y rutear los PCB en la GUI.
 
+> ## ⚠️ Actualización 2026-07-28 — cambio de experimento
+>
+> El experimento pasó de "detección de incendios" a **caracterización dinámica del vuelo**
+> (ver `Documentation/Experimento_Dinamica_Vuelo.md`). Cambios ya aplicados por script a
+> `placa_sensores/` (esquemático **y** PCB), validados con **ERC 0 errores** y netlist:
+>
+> - **Eliminados:** U22 (MQ-135), R22/R23 (divisor), C20 (filtro RC), C40 (bulk 5V),
+>   U3 (MT3608) + C4 — la hoja `sub_boost.kicad_sch` desapareció completa. El riel **+5V ya no existe**.
+> - **GPS (U24) ahora se alimenta de +3V3** (su GY-GPS6MV2 trae LDO propio).
+>   ⚠️ **Compuerta antes de fabricar:** probar GPS con fix real a 3V3 en protoboard.
+> - **C41 nuevo:** 100 µF C_1210 en +3V3/GND junto a J50 en placa B (el bulk pendiente de la sección 5).
+> - **Bus J50 sin cambios físicos:** `MQ_AOUT` (pin 5) quedó **spare** — no_connect en placa B;
+>   la placa A no se tocó (su cobre ya ruteado queda intacto, GPIO35 simplemente no se lee).
+> - En el PCB de placa B se borraron los 7 footprints muertos y el cobre de las nets
+>   +5V / MQ_AOUT / Net-(U22-A0). El cobre GND/3V3/SDA existente se respetó.
+> - **Falta en GUI:** F8 (Update PCB from Schematic, "delete extra footprints" **OFF** por los
+>   barrenos) para traer C41, recolocar aprovechando el área liberada (~9 cm², se fue el
+>   componente más alto) y rutear.
+>
+> Las secciones siguientes describen el diseño anterior; siguen siendo válidas salvo lo de arriba.
+
 Sustituye al backplane split de 5 boards (ver `Recableo_Backplane_Split.md`, **obsoleto**) y a
 `placa_unificada/` (un solo board 100×60 que no cupo).
 
@@ -107,26 +128,34 @@ separadores.
 Junto a qué componente va cada cap. La netlist no lo distingue (todos los de +3V3 comparten net),
 así que esto es decisión de diseño.
 
+**Dieléctrico:** todos **cerámicos MLCC** (X5R/X7R) — 0805, 1206 y 1210 — **excepto C4 y C40**,
+que son **tantalio** `CP_EIA-7343-31_Kemet-D`. Ningún electrolítico de aluminio: los pasivos
+pasaron de THT a SMD el 2026-06-23.
+
+En los bulk cerámicos de 100 µF hay que contar con **DC-bias derating**: un MLCC 1210 puede
+entregar ~50–60 % de su nominal a 3.3 V. El tantalio no tiene ese problema, pero sí falla en
+corto y va cerca del LiPo — por eso el rediseño v2 (dinámica) los elimina.
+
 ### Placa A
 
-| Cap | Valor | Footprint | Va pegado a | Función |
-|---|---|---|---|---|
-| C1 | 22 µF | 1206 | **U2** TPS63020, pin VIN | entrada del DC-DC |
-| C5 | 100 µF | 1210 | **U2** TPS63020, pin VIN | bulk de entrada |
-| C2 | 100 µF | 1210 | **U2** TPS63020, pin VOUT | salida del DC-DC |
-| C10 | 100 µF | 1210 | **U10** ESP32, pin 3V3 | bulk del riel |
-| C11 | 100 nF | 0805 | **U10** ESP32, pin 3V3 | desacoplo — el más pegado de todos |
-| C32 | 100 µF | 1210 | **U30** LoRa RFM95 | bulk para picos de TX (~120 mA) |
-| C30 | 100 nF | 0805 | **U30** LoRa, pin VCC | desacoplo |
-| C31 | 100 nF | 0805 | **U31** microSD, pin VDD | desacoplo |
+| Cap | Valor | Footprint | Tipo | Va pegado a | Función |
+|---|---|---|---|---|---|
+| C1 | 22 µF | 1206 | cerámico | **U2** TPS63020, pin VIN | entrada del DC-DC |
+| C5 | 100 µF | 1210 | cerámico | **U2** TPS63020, pin VIN | bulk de entrada |
+| C2 | 100 µF | 1210 | cerámico | **U2** TPS63020, pin VOUT | salida del DC-DC |
+| C10 | 100 µF | 1210 | cerámico | **U10** ESP32, pin 3V3 | bulk del riel |
+| C11 | 100 nF | 0805 | cerámico | **U10** ESP32, pin 3V3 | desacoplo — el más pegado de todos |
+| C32 | 100 µF | 1210 | cerámico | **U30** LoRa RFM95 | bulk para picos de TX (~120 mA) |
+| C30 | 100 nF | 0805 | cerámico | **U30** LoRa, pin VCC | desacoplo |
+| C31 | 100 nF | 0805 | cerámico | **U31** microSD, pin VDD | desacoplo |
 
 ### Placa B
 
-| Cap | Valor | Footprint | Va pegado a | Función |
-|---|---|---|---|---|
-| C4 | 220 µF | tantalio EIA-7343 | **U3** MT3608, salida OUT+ | salida del boost |
-| C40 | 220 µF | tantalio EIA-7343 | **U22** MQ-135 | bulk en el consumidor (el heater tira fuerte) |
-| C20 | 100 nF | 0805 | **R22 / R23** | ⚠️ **no es desacoplo** |
+| Cap | Valor | Footprint | Tipo | Va pegado a | Función |
+|---|---|---|---|---|---|
+| C4 | 220 µF | `CP_EIA-7343-31_Kemet-D` | **tantalio** | **U3** MT3608, salida OUT+ | salida del boost |
+| C40 | 220 µF | `CP_EIA-7343-31_Kemet-D` | **tantalio** | **U22** MQ-135 | bulk en el consumidor (el heater tira fuerte) |
+| C20 | 100 nF | 0805 | cerámico | **R22 / R23** | ⚠️ **no es desacoplo** |
 
 **C20** está en `MQ_AOUT + GND`, no en un riel: es el filtro RC del ruido de la salida analógica
 del MQ-135 antes del ADC. Va junto al divisor, **no** pegado a un chip ni a un riel.
@@ -134,7 +163,7 @@ del MQ-135 antes del ADC. Va junto al divisor, **no** pegado a un chip ni a un r
 ### Reglas al colocar
 
 1. **El pequeño gana la carrera al pin.** Donde hay par (C11+C10 en el ESP32, C30+C32 en el LoRa),
-   el 100 nF va más cerca del pin que el electrolítico.
+   el 100 nF (0805) va más cerca del pin que el bulk de 100 µF (1210).
 2. **Vía a GND corta.** Un cap bien elegido con retorno largo no sirve.
 3. **C1/C5/C2 alrededor de U2**, entrada de un lado y salida del otro, sin cruzar corrientes.
 

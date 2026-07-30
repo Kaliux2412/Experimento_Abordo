@@ -4719,7 +4719,7 @@
 			)
 		)
 	)
-	(global_label "MQ_AOUT"
+	(global_label "MPU2_INT"
 		(shape input)
 		(at 87.63 151.13 180)
 		(fields_autoplaced yes)
@@ -5299,84 +5299,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 49.53 146.05 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "283369ed-052d-4e73-9dd1-9649ecd7a99b")
-		(property "Reference" "C10"
-			(at 44.704 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100uF"
-			(at 55.372 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 49.53 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 49.53 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 49.53 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ac83beaf-5c3b-4c4a-93aa-b0f59d116a05")
-		)
-		(pin "2"
-			(uuid "9d9816e6-308f-4a93-9afe-4a67e2df1700")
-		)
-		(instances
-			(project "placa_poder_cerebro"
-				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/f01c4f21-4a63-440c-b5ba-f3f94f47fdc1"
-					(reference "C10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 148.59 186.69 0)
 		(unit 1)
@@ -5677,82 +5599,6 @@
 			(project "placa_poder_cerebro"
 				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/f01c4f21-4a63-440c-b5ba-f3f94f47fdc1"
 					(reference "#PWR_M6_B01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 49.53 149.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4641c144-6cea-4f5f-ad62-777a00c80c03")
-		(property "Reference" "#PWR_M21_B01"
-			(at 49.53 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 49.53 154.178 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 49.53 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 49.53 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 49.53 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "902b1e1e-29d8-4dab-85c3-6f9ec98a8762")
-		)
-		(instances
-			(project "placa_poder_cerebro"
-				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/f01c4f21-4a63-440c-b5ba-f3f94f47fdc1"
-					(reference "#PWR_M21_B01")
 					(unit 1)
 				)
 			)
@@ -6173,7 +6019,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 186.69 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6215,82 +6061,6 @@
 			(project "placa_poder_cerebro"
 				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/f01c4f21-4a63-440c-b5ba-f3f94f47fdc1"
 					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 49.53 142.24 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "87e6b086-5a19-48e4-ab99-5a0f10751b40")
-		(property "Reference" "#PWR_M20_B01"
-			(at 49.53 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 49.53 138.176 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 49.53 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 49.53 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 49.53 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3f242bf0-0f30-4ea1-b67e-3ef9bdc7133f")
-		)
-		(instances
-			(project "placa_poder_cerebro"
-				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/f01c4f21-4a63-440c-b5ba-f3f94f47fdc1"
-					(reference "#PWR_M20_B01")
 					(unit 1)
 				)
 			)
@@ -6707,7 +6477,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 243.84 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6785,7 +6555,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 68.58 146.05 0)
 			(hide yes)
 			(show_name no)
