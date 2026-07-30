@@ -337,8 +337,48 @@ de U21/U25. La placa B es ahora una colocación ordinaria de 7 módulos y 3 comp
 |---|---|---|
 | GPS con fix real a **3.3 V** | Protoboard | Se eliminó el riel de +5 V; el bring-up solo verificó NMEA sin antena |
 | Primer modo de la placa **> 400 Hz** | Golpe seco a la placa montada + FFT del propio MPU | Si la placa resuena en la banda de interés, se mide el PCB en vez del cohete |
-| Pull-ups del GY-521 | Multímetro, SDA→VCC | `R20`/`R21` están **DNP** asumiendo que el módulo ya los trae |
-| **Compilar el firmware** | `arduino-cli compile --fqbn esp32:esp32:esp32` | La poda del piezo **no se verificó compilando** — no había `arduino-cli` instalado |
+| ~~Pull-ups del GY-521~~ | ✅ **CERRADA 2026-07-30** | Medido: 2.2 kΩ por línea, al riel interno de 3.3 V. `R20`/`R21` se quedan DNP. Ver §7.6 |
+| ~~Pull-ups del BME280~~ | ✅ **CERRADA 2026-07-30** | Medido: 10 kΩ por línea. Bus total 989 Ω / 3.34 mA — aceptable. Ver §7.6 |
+| **¿BME280 o BMP280?** | Leer registro `0xD0`: `0x60` = BME280, `0x58` = BMP280 | El módulo de 4 pines es el que más se vende mal etiquetado. **Un BMP280 tumba humedad, presión, temperatura y el altímetro.** Ver §7.6 |
+| ~~Compilar el firmware~~ | ✅ **CERRADA 2026-07-30** | Compila: 29 % flash / 8 % RAM |
+
+### 7.6 🟡 Pull-ups del I²C — medidos, con una compuerta abierta
+
+**El bus corre a 400 kHz y no es negociable:** leer los dos MPU (14 registros cada uno) a 500 Hz
+consume ~720 µs del presupuesto de 2000 µs por tick; a 100 kHz serían ~2.7 ms y no cabe.
+
+**Medición del GY-521 (2026-07-30), módulo suelto y sin alimentar:**
+
+| Medición | Valor | Lectura |
+|---|---|---|
+| SDA → VCC | ~2 MΩ | abierto |
+| **SDA → SCL** | **4.5 kΩ** | dos pull-ups en serie → **2.2 kΩ cada uno** |
+
+No se contradicen: **los pull-ups van al riel interno de 3.3 V**, después del regulador del módulo, y
+el LDO bloquea hacia atrás. Por eso **medir SDA→VCC no sirve como compuerta** y da un falso negativo;
+la buena es **SDA→SCL**.
+
+**Medición del BME280, mismo método:** SDA→SCL = **19.6 kΩ** → **10 kΩ** por línea.
+
+**Balance final del bus:** `2.2k || 2.2k || 9.8k = 989 Ω` → **3.34 mA** de sumidero (límite 3 mA,
+**11 % encima**) y **168 ns** de subida (límite 300 ns, holgado).
+
+**No tocar nada.** El exceso del 11 % es aceptable: los 3 mA son la condición bajo la cual se
+garantiza `V_OL ≤ 0.4 V`, y a 3.34 mA el MPU6050 baja la línea a ~0.1 V reales contra un umbral de
+0.99 V — casi 10× de margen. **`R20`/`R21` se quedan DNP**: poblarlas daría ~700 Ω y 4.7 mA, eso sí
+fuera de especificación.
+
+> ### ⚠️ Compuerta nueva: ¿BME280 o BMP280?
+> El módulo adquirido es el de **4 pines** (VIN, GND, SCL, SDA). La dirección no es problema —
+> el firmware prueba las dos (`bme.begin(0x76) || bme.begin(0x77)`)— pero **ese formato es el que
+> más se vende etiquetado como BME280 siendo un BMP280, que no mide humedad**.
+>
+> La humedad es obligatoria por **SAT 1.1.2**, y `Adafruit_BME280::begin()` valida el ID del chip:
+> con un BMP280 devuelve `false` y se pierden **presión, temperatura y el altímetro completo**, y con
+> él la máquina de estados del vuelo.
+>
+> **Verificación:** leer el registro **`0xD0`** → `0x60` = BME280 ✅ · `0x58` = BMP280 ❌.
+> Equivalente rápido: cargar el firmware y leer el diagnóstico serie (`[BME280] OK` / `FALLO`).
 
 ### 7.5 🟡 Pendientes no técnicos
 

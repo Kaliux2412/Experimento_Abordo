@@ -226,7 +226,7 @@ C5 y C2/C32. Quedan 3 electrolíticos de 100 µF en la placa A y 1 en la B.
 | C2, C5, C32, C41 | `CP_Radial_D6.3mm_P2.50mm` | **lata de ~11 mm de alto → banda central de la cara externa.** C2 junto a la salida del módulo U2; C32 en el extremo lejano, junto a LoRa/microSD; C41 junto a J50 |
 | C11, C30, C31 | `C_Disc_D5.0mm_W2.5mm_P5.00mm` | **lo más pegado posible al pin de alimentación** del módulo que desacoplan (C11→ESP32, C30/C31→LoRa y microSD). Es lo único que cubre el flanco rápido |
 | R10, R11, R12 | axial DIN0207 P7.62 horizontal | libre; se acuestan sobre la placa |
-| R20, R21 | axial DIN0207, **DNP** | dejar los barrenos y no poblar. Los GY-521 ya traen pull-ups |
+| R20, R21 | axial DIN0207, **DNP** | dejar los barrenos y no poblar. **Medido, no supuesto** — ver 3.3 |
 
 > ### ⚠️ Los pines THT salen hacia el LiPo
 > La cara componentes es la **externa**, así que las puntas de los pines asoman en la cara
@@ -236,6 +236,68 @@ C5 y C2/C32. Quedan 3 electrolíticos de 100 µF en la placa A y 1 en la B.
 >
 > Esto también vale para los 6 barrenos y para el header J50: revisar la cara interna con la vista
 > 3D antes de mandar a fabricar.
+>
+> **Conteo real sobre la colocación actual de la placa A (2026-07-30): 26 puntas THT caen dentro
+> del rectángulo de batería** — U10 (DevKit) 14, U30 (LoRa) 8, J30 (SMA) 2 y **R12 2**. Los tres
+> módulos no caben en otro lado y su mitigación es la barrera rígida que exige GEN 4.2.2, pero
+> **R12 es un pasivo y por tanto viola la regla dura de arriba**: está en local (17, 37) y entra
+> 1 mm en la zona. Bajarlo a Y < 36 lo saca. Hacerlo al rehacer la colocación.
+> La placa B todavía no se puede evaluar: sus footprints siguen fuera del contorno.
+
+### 3.3 Pull-ups del bus I²C — R20/R21 en DNP, **medido el 2026-07-30**
+
+La justificación anterior decía "los GY-521 ya traen 4.7 k". **El valor y el riel estaban mal.**
+Medición con multímetro sobre el módulo, sin alimentar:
+
+| Medición | Valor | Qué significa |
+|---|---|---|
+| SDA → VCC | ~2 MΩ | **abierto** — no hay pull-up contra VCC |
+| **SDA → SCL** | **4.5 kΩ** | camino por los **dos** pull-ups en serie → **2.2 kΩ cada uno** |
+
+Las dos lecturas no se contradicen: **los pull-ups van al riel interno de 3.3 V del módulo**, después
+de su regulador. El LDO bloquea hacia atrás, así que desde VCC no se ven. Por eso la primera medición
+(SDA→VCC) es engañosa y **no sirve como compuerta**; la buena es SDA→SCL.
+
+**Medición del BME280 (mismo método):** SDA→SCL = **19.6 kΩ** → **10 kΩ** por línea.
+
+**Balance del bus completo:**
+
+```
+GY-521 x2:  2.2k  ||  2.2k = 1.1 kΩ
++ BME280:   1.1k  ||  9.8k = 989 Ω
+```
+
+| | Calculado | Límite I²C | |
+|---|---|---|---|
+| Corriente de sumidero | 3.3 V / 989 Ω = **3.34 mA** | 3 mA | 🟡 **11 % encima** |
+| Tiempo de subida `0.85·R·C` (C ≈ 200 pF) | **168 ns** | 300 ns (fast mode) | ✅ holgado |
+
+**Conclusión: no tocar nada.** El exceso del 11 % es aceptable: los 3 mA son la condición bajo la
+cual el fabricante garantiza `V_OL ≤ 0.4 V`, y a 3.34 mA el MPU6050 baja la línea a ~0.1 V reales
+contra un umbral de entrada de 0.99 V — casi 10× de margen de ruido. Desoldar los 10 k del BME280
+devolvería 3.0 mA exactos, ganancia despreciable a cambio de manipular 0402 en un módulo sin
+repuesto.
+
+**R20/R21 se quedan en DNP**, ahora doblemente confirmado: poblarlas llevaría el paralelo a ~700 Ω y
+**4.7 mA**, eso sí fuera de especificación. Los barrenos siguen ahí como salida de emergencia.
+
+**El bus tiene que correr a 400 kHz y eso no es negociable:** leer los dos MPU (14 registros cada uno)
+a 500 Hz consume ~720 µs del presupuesto de 2000 µs por tick. A 100 kHz serían ~2.7 ms y no cabe. El
+firmware lo fija en `Wire.begin(I2C_SDA, I2C_SCL, 400000)`.
+
+> **⚠️ Compuerta NUEVA que abrió esta medición: confirmar que el módulo es BME280 y no BMP280.**
+> El módulo adquirido es el de **4 pines** (VIN, GND, SCL, SDA) — CSB y SDO vienen cableados de
+> fábrica en modo I²C, así que la dirección no es problema: el firmware ya prueba las dos
+> (`bme.begin(0x76) || bme.begin(0x77)`). El problema es otro: **ese formato es el que más se vende
+> etiquetado como BME280 siendo un BMP280**, que **no mide humedad**.
+>
+> La humedad es obligatoria por **LASC SAT 1.1.2**. Y peor: `Adafruit_BME280::begin()` valida el ID
+> del chip y devuelve `false` si no coincide, así que con un BMP280 se pierden **presión,
+> temperatura y el altímetro completo** — y con él la máquina de estados del vuelo.
+>
+> **Verificación:** leer el registro **`0xD0`**. `0x60` = BME280 ✅ · `0x58` = BMP280 ❌ ·
+> `0x55`–`0x57` = muestra de ingeniería del BMP280. Equivalente rápido: cargar el firmware de vuelo
+> y leer el diagnóstico serie — `[BME280] OK` cierra la compuerta, `FALLO` la abre.
 
 **Al hacer F8 (*Update PCB from Schematic*):** marcar **"Replace footprints with those specified in
 the schematic"**, porque los footprints cambiaron de SMD a THT. Con "delete footprints with no
