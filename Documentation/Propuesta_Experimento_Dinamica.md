@@ -1,5 +1,13 @@
 # Propuesta de experimento a bordo — IGNIS-1: caja negra del vuelo
 
+> ## SUSTITUIDO
+> Esta propuesta quedó reemplazada el 29 de julio de 2026 por **`Propuesta_Experimento_v2.md`**,
+> que agrega el bloque de cosecha piezoeléctrica, la respuesta con números a la objeción de
+> duplicación con la computadora de vuelo del cohete, y las correcciones derivadas de auditar el
+> reglamento de LASC (masa de 200 a 400 g, batería de 1000 mAh, frecuencia de radio pendiente de
+> asignación). **No presentar este documento.**
+
+
 **Equipo IGNITIA** · CanSat IGNIS-1 · Misión de cohete ID 22 · LASC 2026 (2–5 de septiembre)
 **Fecha:** 29 de julio de 2026 · **Documento:** propuesta para revisión de dirección
 
