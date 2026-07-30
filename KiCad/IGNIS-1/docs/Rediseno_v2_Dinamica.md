@@ -478,7 +478,7 @@ en el reporte: sin describir el acoplamiento mecánico, el espectro no es interp
 | 2 | ~~Regenerar mecánica: 6 barrenos + marcas + limpiar cobre~~ ✅ hecho | ambos PCB |
 | 3 | Colocar y rutear desde cero según secciones 2 y 3 | GUI |
 | 4 | Comprar: 1× MPU6050, microSD, RFM95W, LiPo 500 mAh, 6 separadores latón M2.5, (H3LIS331DL si hay) | — |
-| 5 | **Compuerta:** GPS con fix real alimentado a 3V3 | protoboard |
+| 5 | ~~**Compuerta:** GPS con fix real alimentado a 3V3~~ ✅ **CERRADA 2026-07-30**: fix 3D sostenido 190 s a 3.3 V, 4–5 satélites usados de 14 vistos, SNR 49 dB-Hz. El riel de +5 V no hace falta. Sketch `Firmware/Test_GPS/` | hecha |
 | 6 | **Compuerta:** tap test → primer modo > 400 Hz | placa desnuda montada |
 | 7 | Footprint del H3LIS331DL (DNP) | `footprints/IGNIS1.pretty/` |
 

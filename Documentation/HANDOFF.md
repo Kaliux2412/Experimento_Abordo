@@ -335,7 +335,7 @@ de U21/U25. La placa B es ahora una colocación ordinaria de 7 módulos y 3 comp
 
 | Compuerta | Cómo | Por qué |
 |---|---|---|
-| GPS con fix real a **3.3 V** | Protoboard | Se eliminó el riel de +5 V; el bring-up solo verificó NMEA sin antena |
+| ~~GPS con fix real a 3.3 V~~ | ✅ **CERRADA 2026-07-30** | Fix **3D** sostenido 190 s, 4–5 satélites usados de 14 vistos, SNR 49 dB-Hz, 1 error de checksum en 83 498 caracteres. Sketch: `Firmware/Test_GPS/` |
 | Primer modo de la placa **> 400 Hz** | Golpe seco a la placa montada + FFT del propio MPU | Si la placa resuena en la banda de interés, se mide el PCB en vez del cohete |
 | ~~Pull-ups del GY-521~~ | ✅ **CERRADA 2026-07-30** | Medido: 2.2 kΩ por línea, al riel interno de 3.3 V. `R20`/`R21` se quedan DNP. Ver §7.6 |
 | ~~Pull-ups del BME280~~ | ✅ **CERRADA 2026-07-30** | Medido: 10 kΩ por línea. Bus total 989 Ω / 3.34 mA — aceptable. Ver §7.6 |
@@ -385,6 +385,42 @@ fuera de especificación.
 > usar la librería Adafruit, a propósito: un `begin()` que falla no distingue entre dirección mala,
 > cableado malo y chip equivocado. Sirve también como **verificación del bus completo antes de
 > soldar**: con los dos MPU conectados debe listar `0x68`, `0x69` y `0x76`.
+
+### 7.7 ✅ GPS a 3.3 V — verificado el 2026-07-30
+
+Al eliminarse el MT3608 desapareció el riel de **+5 V** y el GPS quedó colgado de **+3V3**. El
+GY-GPS6MV2 trae un LDO pensado para entrada de 5 V, así que a 3.3 V le queda margen de caída casi
+nulo y el NEO-6M consume ráfagas de ~67 mA mientras adquiere. El bring-up anterior solo había visto
+tramas NMEA **sin antena y sin fix**, lo cual no prueba nada: un módulo sin señal también emite
+tramas, vacías.
+
+**Medido en protoboard, alimentado a 3.3 V, antena de parche con vista de cielo:**
+
+| | Tras la ventana (vidrio) | **Antena al cielo** |
+|---|---|---|
+| Satélites a la vista | 3–4 | **6 → 14** |
+| Satélites usados | 0–3 | **4–5 → fix 3D** |
+| SNR máximo | 41 dB-Hz | **49 dB-Hz** |
+| HDOP | 6.6 | **5.0** |
+| Posición válida | no | **sostenida 190 s sin cortes** |
+| Errores de checksum | 0 / 21 500 | **1 / 83 498** (la trama truncada del arranque) |
+
+**Veredicto: el GPS adquiere y mantiene fix 3D a 3.3 V. El riel de +5 V no hace falta.** La posición
+reportada coincide con la ubicación real de la prueba.
+
+Dos matices para no citar mal estos datos:
+
+- **El "TTFF" que imprime el sketch no es de arranque en frío** salvo que el módulo haya estado sin
+  alimentación —incluida su batería de respaldo— varias horas. Resetear solo el ESP32 deja al GPS con
+  sus efemérides: es un *hot start* y da fracciones de segundo que no significan nada. El sketch ahora
+  lo advierte solo.
+- **HDOP 5.0 es mediocre, pero es geometría, no el módulo:** ve 14 satélites y usa 4–5 porque desde
+  una ventana media bóveda está tapada. En campo abierto usará 8–12 y bajará a ~1.
+
+Sketch reutilizable en **`Firmware/Test_GPS/`**. Separa los modos de falla en vez de dar un
+sí/no: sin caracteres → cableado o baudaje; caracteres con basura → baudaje; tramas OK con 0
+satélites → antena o cielo; satélites vistos pero no usados → falta cielo (mirar SNR, se necesitan
+~35 dB-Hz); fix → cerrado.
 
 ### 7.5 🟡 Pendientes no técnicos
 
