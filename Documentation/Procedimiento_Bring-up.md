@@ -45,7 +45,39 @@ Cautín ~370°C (estaño sin plomo 0.6mm SAC0307) · lana de bronce · **multím
 2. **Mide los reguladores SIN carga antes de conectarles algo** (paso 4).
 3. **GND común:** todos los módulos, reguladores, batería y ESP comparten el mismo GND.
    Sin GND común, nada funciona o da lecturas erráticas.
-4. Alimentación: ESP y sensores I²C a **3.3V**; MQ-135 y GPS a **5V**.
+4. Alimentación: ESP y sensores I²C a **3.3V**. ⚠️ **Desactualizado:** el MQ-135 se eliminó del
+   diseño y el **GPS ya se verificó funcionando a 3.3 V** (fix 3D sostenido, 2026-07-30). El riel de
+   +5 V desapareció con el MT3608, así que **todo va a 3.3 V**.
+
+---
+
+## ⚠️ El USB alimenta toda la placa — leer antes de medir consumo o autonomía
+
+En IGNIS-1 el DevKit **no se alimenta por `VIN`/`5V`: el riel `+3V3` se inyecta directamente en sus
+pines `3V3` (1, 16 y 17)**, que son la **salida** del regulador de la tarjeta. Es práctica normal y
+no daña nada, pero tiene una consecuencia operativa que sorprende a todo el mundo la primera vez:
+
+> **Con el cable USB conectado, la placa entera se alimenta desde la laptop** —incluidos LoRa, GPS y
+> los sensores de la placa B a través de `J50`— **aunque `SW1` esté apagado y aunque el pin RBF esté
+> insertado.**
+
+El LDO del DevKit empuja 3.3 V desde el USB hacia el mismo nodo donde el TPS63020 empuja desde la
+batería. No se dañan —el LDO limita corriente— pero mientras el USB esté puesto:
+
+| Lo que quieras medir | Con USB conectado |
+|---|---|
+| Consumo del sistema | **Inválido**: la corriente viene de la laptop |
+| **Autonomía (ECS 9.1.3, mínimo 4 h)** | **Inválido**, y es requisito de norma |
+| Comportamiento del `SW1` (master switch) | **No apaga nada** |
+| Comportamiento del pin **RBF** (ECS 9.1.6/9.1.7) | **No corta la energía** |
+| Descarga real de la batería | **No ocurre**, o incluso se carga por el TP4056 |
+
+**Regla: toda medición de energía, autonomía, RBF o master switch se hace con el USB DESCONECTADO**
+y la telemetría por LoRa o por la microSD, no por el puerto serie.
+
+Es la trampa perfecta para reportar una autonomía inventada: se deja el cable puesto para ver el
+diagnóstico serie, se mide la batería cuatro horas después y sigue llena. No porque el diseño sea
+eficiente, sino porque nunca se usó.
 
 ---
 

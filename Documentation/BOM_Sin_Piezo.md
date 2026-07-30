@@ -27,13 +27,15 @@ Referencias retiradas, verificadas contra `placa_sensores/sub_piezo.kicad_sch` �
 
 `C50` `C51` `C52` `C53` · `D10`–`D17` · `J3` `J4` · `R50`–`R53`
 
-**La placa A no cambia en absoluto.** `C41` (bulk de 100 µF junto al arnés) **se queda**: no
-pertenece al bloque piezo pese a su numeración vecina.
+**El retiro del piezo no toca la placa A.** `C41` (bulk de 100 µF junto al arnés) **se queda**:
+no pertenece al bloque piezo pese a su numeración vecina. La placa A sí cambió ese mismo día por
+otros motivos —montaje directo del LoRa y eliminación de C2, C5 y C11— pasando de 21 a 18
+componentes.
 
 | | Con piezo | Sin piezo |
 |---|---|---|
-| Componentes que vuelan | 49 | **31** |
-| Placa A | 21 | 21 |
+| Componentes que vuelan | 49 | **28** |
+| Placa A | 21 | **18** |
 | Placa B | 28 | **10** |
 | Compras pendientes | ~2 850 MXN | **~2 580 MXN** |
 | Presupuesto del proyecto | ~3 900 MXN (USD 205) | **~3 630 MXN (USD 191)** |
@@ -41,7 +43,7 @@ pertenece al bloque piezo pese a su numeración vecina.
 El límite de GEN 4.1.1 es USD 1 000, así que el ahorro no es el punto — **el punto es el
 calendario**, no el dinero.
 
-## 1. Placa A — Aviónica (21 componentes, sin cambios)
+## 1. Placa A — Aviónica (18 componentes)
 
 | Ref | Componente | Cant | Encapsulado | ¿Se tiene? |
 |---|---|---|---|---|
@@ -56,13 +58,12 @@ calendario**, no el dinero.
 | D4 | Diodo 1N4148 (flyback del buzzer) | 1 | DO-35 | Sí |
 | D2, D3 | LED 3 mm verde y azul | 2 | THT | Sí |
 | C32 | 100 µF / 16 V electrolítico | 1 | radial D6.3 P2.5 | **No** |
-| ~~C2, C5~~ | 100 µF — **DNP**, el módulo U2 ya los trae | 0 | radial, sin poblar | — |
-| C11, C30, C31 | 100 nF disco cerámico | 3 | P5.08 | **No** |
+| C30, C31 | 100 nF disco cerámico | 2 | P5.08 | **No** |
 | R10, R12 | 1 kΩ | 2 | axial 1/4 W | Sí |
 | R11 | 330 Ω | 1 | axial 1/4 W | Sí |
 | R30 | 100 kΩ — pull-up de EN, lógica del RBF | 1 | axial 1/4 W | **No** |
 
-> ### C2 y C5 pasan a DNP — el módulo TPS63020 ya los trae (2026-07-30)
+> ### C2, C5 y C11 ELIMINADOS — los módulos ya traen su capacitancia (2026-07-30)
 >
 > Inspeccionando el módulo físico se ve que **no solo trae los cerámicos MLCC** junto a la bobina de
 > 2.2 µH, sino también **tres tantalios de 100 µF** (código `107`): uno en `VIN` y **dos** en `VOUT`.
@@ -73,6 +74,7 @@ calendario**, no el dinero.
 > |---|---|---|---|
 > | ~~C5~~ 100 µF | `VSW` | entrada de U2 | **Sí** — el módulo ya trae 100 µF ahí |
 > | ~~C2~~ 100 µF | `+3V3` | salida de U2 | **Sí** — el módulo ya trae 200 µF ahí |
+> | ~~C11~~ 100 nF | `+3V3` | ESP32 `U10` | **Sí** — el DevKit trae sus cerámicos junto al WROOM |
 > | **C32** 100 µF | `+3V3` | LoRa / microSD, extremo lejano | **No**, a ~40 mm del regulador |
 > | **C41** 100 µF | `+3V3` | J50, placa B | **No**, al otro lado del arnés |
 >
@@ -83,15 +85,24 @@ calendario**, no el dinero.
 > En `456c74d` ya se habían borrado C1 y C10 por redundantes, pero se conservaron C2 y C5 asumiendo
 > que el módulo solo traía cerámicos. La inspección física mostró que además trae 300 µF de tantalio.
 >
-> **Se dejan como DNP con sus barrenos**, no se borran: si en el bring-up el riel sale sucio con el
-> osciloscopio, se sueldan y listo. Mismo patrón que R20/R21.
+> **Se eliminaron del esquemático y del PCB**, no quedaron ni como DNP: el barreno de rescate no
+> valía el espacio ni el keep-out de ruteo en la zona más disputada de la placa.
 >
 > Motivo inmediato del cambio: **son latas de 11 mm y no cabían.** La banda central de la cara
 > externa es justo el espacio que se le disputa al DevKit. Se liberan dos posiciones y **4 puntas THT
 > dejan de apuntar al LiPo**, lo que ayuda con GEN 4.2.2.
 >
-> ⚠️ Ojo con los nombres: el módulo tiene su propia serigrafía `C4`/`C5`/`C8`, que **no** son los
-> `C2`/`C5` del esquemático.
+> **C11 se eliminó por el mismo criterio.** El DevKit ESP32 lleva sus propios cerámicos pegados al
+> módulo WROOM, más cerca del chip de lo que C11 podría estar nunca. Y además —comprobado en la
+> foto del DevKit— trae un **tantalio de 100 µF** (código `J107`, 6.3 V) en el lado de 3.3 V, que
+> **sí cuelga del riel `+3V3`** porque la alimentación se inyecta directamente en los pines `3V3`
+> (1, 16 y 17), o sea la salida de su regulador.
+>
+> **Inventario de bulk resultante en `+3V3`: ~500 µF repartidos** — 200 µF en el módulo TPS63020,
+> ~100 µF en el DevKit, C32 en el extremo de LoRa/microSD y C41 en la placa B. Sobra.
+>
+> ⚠️ Ojo con los nombres: el módulo TPS63020 tiene su propia serigrafía `C4`/`C5`/`C8`, que **no**
+> son los `C2`/`C5` del esquemático.
 
 > ### U30 — banda 915 MHz y montaje directo, sin adaptador (2026-07-30)
 >

@@ -1497,29 +1497,6 @@
 			)
 		)
 	)
-	(global_label "VSW"
-		(shape input)
-		(at 76.2 96.52 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4930c1e8-67d7-4711-b668-f505d0427d89")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "+3V3"
 		(shape input)
 		(at 214.63 74.93 0)
@@ -1533,29 +1510,6 @@
 		(uuid "616445fc-65b0-4d2e-815d-9fe74439e66b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 214.63 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 234.95 83.82 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "66c05da8-1ef5-42c0-ab40-533b0f364523")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.95 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1587,29 +1541,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "+3V3"
-		(shape input)
-		(at 234.95 76.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7fe8fe65-1da9-45e9-b9d3-fb2c284ab554")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.95 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
 			)
 		)
 	)
@@ -1721,29 +1652,6 @@
 		(uuid "f844f370-68d4-4652-bcc7-56e71b6662ce")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 76.2 104.14 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f8fa0582-c48e-4acf-b055-2c060e189949")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1915,84 +1823,6 @@
 			(project "placa_poder_cerebro"
 				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/07f1ebb3-cf8b-4b40-b388-f7335ad4b6d1"
 					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 234.95 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "3a754724-8f71-461b-8530-bfc9f34d1fac")
-		(property "Reference" "C2"
-			(at 234.95 69.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100uF/16V elec"
-			(at 234.95 91.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 234.95 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 234.95 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 234.95 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fc8e5d24-9240-45f7-93bb-e38dc9a0fbdd")
-		)
-		(pin "2"
-			(uuid "dc9dfaae-d164-4aee-a7a5-a3b4bea80722")
-		)
-		(instances
-			(project "placa_poder_cerebro"
-				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/07f1ebb3-cf8b-4b40-b388-f7335ad4b6d1"
-					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -2456,84 +2286,6 @@
 			(project "placa_poder_cerebro"
 				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/07f1ebb3-cf8b-4b40-b388-f7335ad4b6d1"
 					(reference "#PWR_M024_C01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 76.2 100.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "f1477797-aadc-4dbc-8e38-70299f150156")
-		(property "Reference" "C5"
-			(at 76.2 89.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100uF/16V elec"
-			(at 76.2 111.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 76.2 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 76.2 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 76.2 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "50519e9d-de27-4647-85c2-0bccc5d1954a")
-		)
-		(pin "2"
-			(uuid "85236202-8a1b-497b-81ad-d4d51c0aa299")
-		)
-		(instances
-			(project "placa_poder_cerebro"
-				(path "/056b4bf0-f956-4d47-b9c4-62d3eb9b7513/07f1ebb3-cf8b-4b40-b388-f7335ad4b6d1"
-					(reference "C5")
 					(unit 1)
 				)
 			)
