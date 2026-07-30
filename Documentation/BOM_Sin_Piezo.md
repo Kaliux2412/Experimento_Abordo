@@ -55,11 +55,43 @@ calendario**, no el dinero.
 | Q1 | Transistor 2N3904 (driver del buzzer) | 1 | TO-92 | Sí |
 | D4 | Diodo 1N4148 (flyback del buzzer) | 1 | DO-35 | Sí |
 | D2, D3 | LED 3 mm verde y azul | 2 | THT | Sí |
-| C2, C5, C32 | 100 µF / 16 V electrolítico | 3 | radial D6.3 P2.5 | **No** |
+| C32 | 100 µF / 16 V electrolítico | 1 | radial D6.3 P2.5 | **No** |
+| ~~C2, C5~~ | 100 µF — **DNP**, el módulo U2 ya los trae | 0 | radial, sin poblar | — |
 | C11, C30, C31 | 100 nF disco cerámico | 3 | P5.08 | **No** |
 | R10, R12 | 1 kΩ | 2 | axial 1/4 W | Sí |
 | R11 | 330 Ω | 1 | axial 1/4 W | Sí |
 | R30 | 100 kΩ — pull-up de EN, lógica del RBF | 1 | axial 1/4 W | **No** |
+
+> ### C2 y C5 pasan a DNP — el módulo TPS63020 ya los trae (2026-07-30)
+>
+> Inspeccionando el módulo físico se ve que **no solo trae los cerámicos MLCC** junto a la bobina de
+> 2.2 µH, sino también **tres tantalios de 100 µF** (código `107`): uno en `VIN` y **dos** en `VOUT`.
+> O sea el módulo lleva **100 µF a la entrada y 200 µF a la salida**, en el mismo nodo donde el
+> diseño ponía C5 y C2.
+>
+> | Cap del proyecto | Riel | Junto a | ¿Redundante? |
+> |---|---|---|---|
+> | ~~C5~~ 100 µF | `VSW` | entrada de U2 | **Sí** — el módulo ya trae 100 µF ahí |
+> | ~~C2~~ 100 µF | `+3V3` | salida de U2 | **Sí** — el módulo ya trae 200 µF ahí |
+> | **C32** 100 µF | `+3V3` | LoRa / microSD, extremo lejano | **No**, a ~40 mm del regulador |
+> | **C41** 100 µF | `+3V3` | J50, placa B | **No**, al otro lado del arnés |
+>
+> **La diferencia es la distancia.** C32 y C41 existen porque entre ellos y el regulador hay decenas
+> de milímetros de pista, un conector y 12 conductores de arnés — eso es inductancia, y un capacitor
+> del otro lado no la compensa. C2 y C5 no tienen esa excusa.
+>
+> En `456c74d` ya se habían borrado C1 y C10 por redundantes, pero se conservaron C2 y C5 asumiendo
+> que el módulo solo traía cerámicos. La inspección física mostró que además trae 300 µF de tantalio.
+>
+> **Se dejan como DNP con sus barrenos**, no se borran: si en el bring-up el riel sale sucio con el
+> osciloscopio, se sueldan y listo. Mismo patrón que R20/R21.
+>
+> Motivo inmediato del cambio: **son latas de 11 mm y no cabían.** La banda central de la cara
+> externa es justo el espacio que se le disputa al DevKit. Se liberan dos posiciones y **4 puntas THT
+> dejan de apuntar al LiPo**, lo que ayuda con GEN 4.2.2.
+>
+> ⚠️ Ojo con los nombres: el módulo tiene su propia serigrafía `C4`/`C5`/`C8`, que **no** son los
+> `C2`/`C5` del esquemático.
 
 > ### U30 — banda 915 MHz y montaje directo, sin adaptador (2026-07-30)
 >

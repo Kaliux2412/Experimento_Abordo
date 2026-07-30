@@ -223,7 +223,7 @@ C5 y C2/C32. Quedan 3 electrolíticos de 100 µF en la placa A y 1 en la B.
 
 | Componente | Footprint | Regla de colocación |
 |---|---|---|
-| C2, C5, C32, C41 | `CP_Radial_D6.3mm_P2.50mm` | **lata de ~11 mm de alto → banda central de la cara externa.** C2 junto a la salida del módulo U2; C32 en el extremo lejano, junto a LoRa/microSD; C41 junto a J50 |
+| C32, C41 | `CP_Radial_D6.3mm_P2.50mm` | **lata de ~11 mm de alto → banda central de la cara externa.** C32 en el extremo lejano, junto a LoRa/microSD; C41 junto a J50. **C2 y C5 pasaron a DNP el 2026-07-30**: el módulo TPS63020 ya trae 100 µF en VIN y 200 µF en VOUT (tres tantalios `107`), así que eran redundantes y no cabían |
 | C11, C30, C31 | `C_Disc_D5.0mm_W2.5mm_P5.00mm` | **lo más pegado posible al pin de alimentación** del módulo que desacoplan (C11→ESP32, C30/C31→LoRa y microSD). Es lo único que cubre el flanco rápido |
 | R10, R11, R12 | axial DIN0207 P7.62 horizontal | libre; se acuestan sobre la placa |
 | R20, R21 | axial DIN0207, **DNP** | dejar los barrenos y no poblar. **Medido, no supuesto** — ver 3.3 |
