@@ -547,7 +547,7 @@
 		(stroke (width 0) (type default))
 		(uuid "1f8fe15c-30e9-4ac1-85b0-7bfa7d3a9224")
 	)
-	(global_label "VSW"
+	(global_label "PZ2_V"
 		(shape bidirectional)
 		(at 75.24 114.92 0)
 		(fields_autoplaced yes)
@@ -580,7 +580,7 @@
 		(stroke (width 0) (type default))
 		(uuid "ee3e6dfd-3b2e-46b3-83f9-4c180d911a64")
 	)
-	(global_label "MPU2_INT"
+	(global_label "PZ1_V"
 		(shape bidirectional)
 		(at 47.30 120.00 180)
 		(fields_autoplaced yes)

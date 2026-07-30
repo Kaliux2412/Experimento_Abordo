@@ -4163,10 +4163,6 @@
 		(uuid "02bb46da-9c78-400f-bac2-3cffdb40a2d5")
 	)
 	(no_connect
-		(at 101.6 143.51)
-		(uuid "06825be4-fe76-427b-b299-a2f84f4ca241")
-	)
-	(no_connect
 		(at 137.16 151.13)
 		(uuid "35d389c6-d0b4-40ef-b742-1db6c1827d0e")
 	)
@@ -4719,7 +4715,7 @@
 			)
 		)
 	)
-	(global_label "MPU2_INT"
+	(global_label "PZ1_V"
 		(shape input)
 		(at 87.63 151.13 180)
 		(fields_autoplaced yes)
@@ -4953,6 +4949,39 @@
 				(justify right)
 			)
 		)
+	)
+	(global_label "PZ2_V"
+		(shape input)
+		(at 87.63 143.51 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c9d00102-4e5f-4061-b2c3-d4e5f6071829")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 87.63 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 101.6 143.51) (xy 87.63 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9d00101-4e5f-4061-b2c3-d4e5f6071829")
 	)
 	(symbol
 		(lib_id "power:GND")

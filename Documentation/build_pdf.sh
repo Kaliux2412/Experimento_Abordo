@@ -6,6 +6,10 @@
 #
 # Salida: <nombre>.pdf junto al .md de origen.
 #
+# Por que quita el tachado ~~asi~~: pandoc lo traduce al \st{} de soul.sty, que no
+# esta instalado, y el build muere con "File `soul.sty' not found". El significado
+# no se pierde porque las tablas ya marcan DNP o eliminado en texto.
+#
 # Por que sustituye los emoji: los .md usan emoji para marcar prioridad y estado.
 # La unica fuente del sistema que los cubre es Noto Color Emoji, que es bitmap a
 # color y xelatex no puede incrustarla. En vez de perder la informacion, cada
@@ -39,11 +43,14 @@ for md in "${DOCS[@]}"; do
   # emoji -> texto, y enlaces .md -> .pdf para que funcionen entre PDFs
   sed -E \
     -e '0,/^# /{/^# /d}' \
+    -e 's/~~([^~]*)~~/\1/g' \
     -e 's/🔴/**ALTA**/g'   -e 's/🟠/**MEDIA**/g' \
     -e 's/🟡/BAJA/g'       -e 's/🟢/OPC/g' \
     -e 's/✅/Si/g'         -e 's/❌/NO/g' \
     -e 's/⚠️?/\*\*ATENCION\*\*/g' \
     -e 's/➖/(quitado)/g'  -e 's/➕/(nuevo)/g' -e 's/🔄/(cambio)/g' \
+    -e 's/⛔/**DETENER**/g' -e 's/⬜/---/g'    -e 's/⏳/PEND/g' \
+    -e 's/📄/(doc)/g'      -e 's/🔁/(repetir)/g' -e 's/🔧/(ajuste)/g' \
     -e 's/\.md\)/.pdf)/g' \
     -e 's/~([0-9])/\\~\1/g' \
     "$md" > "$src"

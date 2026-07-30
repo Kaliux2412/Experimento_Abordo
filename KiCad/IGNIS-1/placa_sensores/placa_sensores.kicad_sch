@@ -785,7 +785,7 @@
 			)
 		)
 	)
-	(global_label "VSW"
+	(global_label "PZ2_V"
 		(shape bidirectional)
 		(at 75.24 114.92 0)
 		(fields_autoplaced yes)
@@ -1019,7 +1019,46 @@
 			)
 		)
 	)
-	(global_label "MPU2_INT"
+	(sheet
+		(at 65 80)
+		(size 30 20)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9e7a1c40-5b22-4d13-8f6a-2c1d7b9e4a55")
+		(property "Sheetname" "piezo"
+			(at 65 79.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sub_piezo.kicad_sch"
+			(at 65 100.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+	)
+	(global_label "PZ1_V"
 		(shape bidirectional)
 		(at 47.3 120.0 0)
 		(fields_autoplaced yes)

@@ -38,7 +38,8 @@
  *   SPI  SCK/MISO/MOSI ... 18 / 19 / 23
  *   LoRa CS/RST/DIO0 ..... 5 / 14 / 26
  *   microSD CS ........... 13
- *   MPU1_INT / MPU2_INT .. 27 / 35    (solo diagnostico de salud)
+ *   MPU1_INT ............. 27          (solo diagnostico de salud)
+ *   Piezo PZ1 / PZ2 ...... 35 / 36    (ADC1, cosecha de energia)
  *   Buzzer / LED ......... 25 / 4
  *   GPS  RX2/TX2 ......... 16 / 17    (NEO-6M 9600 baud)
  *
@@ -91,11 +92,20 @@
 #define LORA_DIO0 26
 #define SD_CS 13
 #define MPU1_INT 27
-#define MPU2_INT 35
 #define BUZZER 25
 #define LED 4
 #define GPS_RX 16
 #define GPS_TX 17
+// Cosecha piezoelectrica: dos canales con masas punta distintas (f0 ~80 y
+// ~200 Hz) para medir la distribucion espectral de la energia cosechable, no
+// solo el total. Cada canal: piezo -> puente Schottky -> C_MED -> divisor 1M/1M.
+// GPIO35 y GPIO36 son ADC1, input-only y sin pull-up interno: entradas
+// analogicas limpias. GPIO35 heredo la pista que dejo MPU2_INT al salir del bus.
+#define PZ1_ADC 35
+#define PZ2_ADC 36
+static const float PZ_DIV    = 2.0f;      // divisor 1M/1M -> V_cap = 2 x V_adc
+static const float PZ_C_MED  = 220e-6f;   // faradios; E = 1/2 C V^2
+#define MS_PIEZO 50                       // 20 Hz: el voltaje del cap sube lento
 
 // Direcciones I2C
 #define ADDR_MPU1 0x68        // U21, AD0 -> GND
@@ -177,15 +187,19 @@ static volatile float    altAGL = 0, vvBaro = 0, presHPa = 0, tempC = 0;
 // la vuelve obligatoria). Se registra en el CSV, que es suficiente: la norma
 // admite "stored on-board or transmitted by radio".
 static volatile float    humRel = 0;
+// Voltaje en el capacitor de medicion de cada canal piezo, ya corregido por el
+// divisor. La energia se calcula en tierra: E = 1/2 C V^2. El divisor drena el
+// cap con tau = R_serie x C = 2M x 220u = 484 s, asi que el analisis corrige la
+// fuga con R y C conocidos; el error va en direccion conservadora.
+static volatile float    pz1V = 0, pz2V = 0;
 static volatile float    gPico = 0;      // |a| maximo desde el ultimo paquete
 static volatile float    vibRms = 0;     // RMS de alta frecuencia de |a|
 static volatile uint32_t nPerdidas = 0, nSaturadas = 0, nMuestras = 0;
 static volatile uint32_t nBloque = 0;
 
 // contadores de salud por INT (ISR)
-static volatile uint32_t nInt1 = 0, nInt2 = 0;
+static volatile uint32_t nInt1 = 0;
 static void IRAM_ATTR isrInt1() { nInt1++; }
-static void IRAM_ATTR isrInt2() { nInt2++; }
 
 // ===================== DRIVER MINIMO MPU6050 =====================
 
@@ -447,7 +461,7 @@ static int siguienteVuelo() {
 // ===================== TAREA DE CASA (core 0) =====================
 
 static void taskCasa(void *arg) {
-  uint32_t tTelem = 0, tFlush = 0, tBloque = millis(), tBeep = 0, tCsv = 0;
+  uint32_t tTelem = 0, tFlush = 0, tBloque = millis(), tBeep = 0, tCsv = 0, tPz = 0;
   uint32_t seq = 0;
   String csvBuf;
   csvBuf.reserve(2048);
@@ -472,17 +486,29 @@ static void taskCasa(void *arg) {
       tBloque = millis();
     }
 
+    // ---- 1b. cosecha piezoelectrica a 20 Hz ----
+    // Va en esta tarea, NO en la de muestreo: una lectura de ADC del ESP32
+    // toma decenas de us y el presupuesto de 2000 us del tick ya esta ocupado
+    // por los dos MPU y el barometro. El voltaje del cap sube lento, asi que
+    // 20 Hz sobra. analogReadMilliVolts usa la calibracion de fabrica del chip,
+    // que es mucho mas fiel que escalar analogRead a mano.
+    if (millis() - tPz >= MS_PIEZO) {
+      tPz = millis();
+      pz1V = analogReadMilliVolts(PZ1_ADC) / 1000.0f * PZ_DIV;
+      pz2V = analogReadMilliVolts(PZ2_ADC) / 1000.0f * PZ_DIV;
+    }
+
     // ---- 2. GPS: drenar el UART siempre ----
     while (Serial2.available()) gps.encode(Serial2.read());
 
     // ---- 3. CSV a 25 Hz con lo que publica la tarea de muestreo ----
     if (okSD && fCsv && millis() - tCsv >= 40) {
       tCsv = millis();
-      char l[210];
+      char l[256];
       snprintf(l, sizeof(l),
-               "%lu,%s,%.2f,%.2f,%.2f,%.2f,%.1f,%.2f,%.3f,%.6f,%.6f,%u,%.1f,%lu,%lu\n",
+               "%lu,%s,%.2f,%.2f,%.2f,%.2f,%.1f,%.2f,%.3f,%.3f,%.3f,%.6f,%.6f,%u,%.1f,%lu,%lu\n",
                (unsigned long)tCsv, NOMBRE_ESTADO[estado], altAGL, vvBaro,
-               presHPa, tempC, humRel, gPico, vibRms,
+               presHPa, tempC, humRel, gPico, vibRms, pz1V, pz2V,
                gps.location.lat(), gps.location.lng(),
                gps.satellites.value(), gps.altitude.meters(),
                (unsigned long)nPerdidas, (unsigned long)nSaturadas);
@@ -534,9 +560,15 @@ void setup() {
   pinMode(BUZZER, OUTPUT);
   digitalWrite(BUZZER, LOW);
   pinMode(MPU1_INT, INPUT);
-  pinMode(MPU2_INT, INPUT);   // GPIO35 input-only, sin pull interno (el INT es push-pull)
+
 
   Serial.println(F("\n=== IGNIS-1 vuelo dinamica ==="));
+
+  // ADC1 a 12 bits y atenuacion maxima: el divisor puede entregar hasta ~3 V
+  // al pin cuando el cap se carga por encima de 6 V.
+  analogReadResolution(12);
+  analogSetPinAttenuation(PZ1_ADC, ADC_11db);
+  analogSetPinAttenuation(PZ2_ADC, ADC_11db);
 
   Wire.begin(I2C_SDA, I2C_SCL, 400000);
 
@@ -584,7 +616,9 @@ void setup() {
                   calibrado ? 1 : 0, axOff, ayOff, azOff, gxOff, gyOff, gzOff);
       fCsv.printf("# mpu1=%d mpu2=%d bme=%d reg=32B bloque=%dreg magic=IGN1 alt=AGL\n",
                   okMPU1, okMPU2, okBME, REG_POR_BLOQUE);
-      fCsv.println("t_ms,estado,alt_m,vv_ms,P_hPa,T_C,HR_pct,gmax_g,vib_g,lat,lon,sats,gps_alt_m,perdidas,saturadas");
+      fCsv.printf("# piezo: C_med=%.0fuF divisor=%.1fx  E=0.5*C*V^2  tau_fuga=484s\n",
+                  PZ_C_MED * 1e6f, PZ_DIV);
+      fCsv.println("t_ms,estado,alt_m,vv_ms,P_hPa,T_C,HR_pct,gmax_g,vib_g,pz1_V,pz2_V,lat,lon,sats,gps_alt_m,perdidas,saturadas");
     }
   }
 
@@ -600,7 +634,6 @@ void setup() {
   xTaskCreatePinnedToCore(taskCasa,     "casa",     8192, NULL,  5, NULL,       0);
 
   attachInterrupt(digitalPinToInterrupt(MPU1_INT), isrInt1, RISING);
-  attachInterrupt(digitalPinToInterrupt(MPU2_INT), isrInt2, RISING);
 
   esp_timer_create_args_t ta = {};
   ta.callback = &cbTimer;
@@ -627,9 +660,13 @@ void loop() {
 
   // fs es lo que logra el ESP32; fInt es lo que produce el MPU con su propio
   // reloj. Si difieren mucho, el cuello de botella es el I2C o la tarea.
-  Serial.printf("[%s] fs=%.0f int1=%.0f Hz | buf=%u/%d | perdidas=%lu sat=%lu | alt=%.1f vv=%.1f vib=%.3f | bloques=%lu\n",
+  Serial.printf("[%s] fs=%.0f int1=%.0f Hz | buf=%u/%d | perdidas=%lu sat=%lu | alt=%.1f vv=%.1f vib=%.3f | pz=%.2f/%.2f V (%.2f/%.2f mJ) | bloques=%lu\n",
                 NOMBRE_ESTADO[estado], fs, fInt,
                 (unsigned)(BUF_BYTES - xStreamBufferSpacesAvailable(sb)), BUF_BYTES,
                 (unsigned long)nPerdidas, (unsigned long)nSaturadas,
-                altAGL, vvBaro, vibRms, (unsigned long)nBloque);
+                altAGL, vvBaro, vibRms,
+                pz1V, pz2V,
+                0.5f * PZ_C_MED * pz1V * pz1V * 1000.0f,
+                0.5f * PZ_C_MED * pz2V * pz2V * 1000.0f,
+                (unsigned long)nBloque);
 }
